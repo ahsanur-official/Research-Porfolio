@@ -45,7 +45,7 @@ export function ResearchInterests() {
   };
 
   return (
-    <section id="research" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+    <section id="research" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]/72">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-4">
           <div>
@@ -58,7 +58,7 @@ export function ResearchInterests() {
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
               Research Interests
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[65ch] text-left">
+            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[65ch] text-justify">
               Focus areas spanning non-invasive neural decoders, oscillatory brain dynamics, generative reconstruction, and assistive biomedical applications.
             </p>
           </div>
@@ -111,11 +111,11 @@ export function ResearchInterests() {
                     {interest.title}
                   </h3>
 
-                  <p className="mt-1.5 text-xs font-semibold text-slate-200 leading-relaxed text-left">
+                  <p className="mt-1.5 text-xs font-semibold text-slate-200 leading-relaxed text-justify">
                     {interest.oneLiner}
                   </p>
 
-                  <p className="mt-1.5 text-xs text-slate-300 leading-relaxed text-left">
+                  <p className="mt-1.5 text-xs text-slate-300 leading-relaxed text-justify">
                     {interest.description}
                   </p>
                 </div>

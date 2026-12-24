@@ -4,7 +4,7 @@ import { ReadingTimeBadge } from "./ReadingTimeBadge";
 
 export function EducationTimeline() {
   return (
-    <section id="education" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+    <section id="education" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]/72">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="max-w-3xl mb-6 sm:mb-8">
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
@@ -16,7 +16,7 @@ export function EducationTimeline() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
             Academic Timeline
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[68ch]">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[68ch]">
             A consistent record of top academic distinction (GPA 5.00 in SSC & HSC; CGPA 3.83 in B.Sc CSE), culminating in advanced neural engineering research and peer-reviewed publications.
           </p>
         </div>

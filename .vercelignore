@@ -10,6 +10,7 @@ coverage
 *.log
 bun.lock
 public/assets/aistudio/image_*.png
+public/assets/aistudio/WhatsApp_*
 public/assets/aistudio/Md._Ahsanur_Rahaman_CV_39202be9.pdf
 public/assets/images/ahsanur_main.jpg
 public/assets/images/ahsanur_photo.jpg

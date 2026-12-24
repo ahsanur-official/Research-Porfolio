@@ -10,7 +10,7 @@ export function AchievementsSection() {
   };
 
   return (
-    <section id="achievements" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+    <section id="achievements" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]/72">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="max-w-3xl mb-6 sm:mb-8">
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
@@ -22,7 +22,7 @@ export function AchievementsSection() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
             Honors & Achievements
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[68ch]">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[68ch]">
             Validated achievements across international hackathons, departmental technology festivals, and competitive programming.
           </p>
         </div>
@@ -64,7 +64,7 @@ export function AchievementsSection() {
                     {item.organization}
                   </div>
 
-                  <p className="mt-2 text-xs text-slate-300 leading-relaxed text-left">
+                  <p className="mt-2 text-xs text-slate-300 leading-relaxed text-justify">
                     {item.description}
                   </p>
                 </div>

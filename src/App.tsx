@@ -105,7 +105,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-slate-100 flex flex-col selection:bg-cyan-500/25 selection:text-cyan-200 w-full max-w-full overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#07090e] text-slate-100 flex flex-col selection:bg-cyan-500/25 selection:text-cyan-200 w-full max-w-full overflow-x-hidden">
+      {/* Subtle Architectural Dot-Grid + Fine Grain Atmospheric Background Texture */}
+      <div className="page-bg-texture" aria-hidden="true" />
+
       {/* Scroll Progress Bar at very top of page */}
       <ScrollProgressBar />
 
@@ -180,7 +183,7 @@ export default function App() {
         </aside>
       )}
 
-      <main className="flex-grow">
+      <main className="relative z-10 flex-grow">
         {/* Hero Section */}
         <Hero
           onOpenCvModal={() => setIsCvModalOpen(true)}

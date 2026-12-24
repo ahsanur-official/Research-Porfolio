@@ -41,7 +41,7 @@ export function ProjectsSection() {
   );
 
   return (
-    <section id="projects" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+    <section id="projects" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]/72">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         {/* Section Header */}
         <div className="flex flex-col xl:flex-row xl:items-end justify-between mb-6 sm:mb-8 gap-4">
@@ -55,7 +55,7 @@ export function ProjectsSection() {
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
               Featured Projects
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left">
+            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify">
               Selected production applications, scientific mission tools, compilers, and real-time systems built with modern engineering standards.
             </p>
           </div>
@@ -122,7 +122,7 @@ export function ProjectsSection() {
                   Science-Aware Marswalk Mission Planner with NASA Topography Data
                 </p>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-left max-w-[64ch]">
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify max-w-[64ch]">
                   Developed an interactive planetary exploration tool calculating terrain slopes, elevation contours, and hazard proximities from authentic NASA planetary datasets to synthesize optimal Marswalk routes for EVA astronauts.
                 </p>
 
@@ -226,7 +226,7 @@ export function ProjectsSection() {
                       {project.tagline}
                     </p>
 
-                    <p className="mt-2 text-xs text-slate-400 leading-relaxed text-left line-clamp-3">
+                    <p className="mt-2 text-xs text-slate-400 leading-relaxed text-justify line-clamp-3">
                       {project.cvDescription}
                     </p>
                   </div>
@@ -331,7 +331,7 @@ export function ProjectsSection() {
                       {project.title}
                     </h4>
 
-                    <p className="mt-1.5 text-xs text-slate-400 leading-relaxed text-left">
+                    <p className="mt-1.5 text-xs text-slate-400 leading-relaxed text-justify">
                       {project.cvDescription}
                     </p>
                   </div>

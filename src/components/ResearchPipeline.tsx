@@ -9,7 +9,7 @@ export function ResearchPipeline() {
   const currentStepData = THESIS_PROJECT.pipelineSteps.find(s => s.stepNumber === activeStep) || THESIS_PROJECT.pipelineSteps[4];
 
   return (
-    <section id="pipeline" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]">
+    <section id="pipeline" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]/78">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         {/* Header */}
         <div className="max-w-4xl lg:max-w-5xl mb-6 sm:mb-8">
@@ -25,7 +25,7 @@ export function ResearchPipeline() {
           <div className="mt-1.5 text-xs sm:text-sm font-mono text-cyan-300 font-medium">
             {THESIS_PROJECT.academicContext} · {THESIS_PROJECT.supervision}
           </div>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[72ch]">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[72ch]">
             {THESIS_PROJECT.overview}
           </p>
         </div>
@@ -103,7 +103,7 @@ export function ResearchPipeline() {
                 {currentStepData.label}
               </h4>
 
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-left">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
                 {currentStepData.description}
               </p>
 
@@ -149,7 +149,7 @@ export function ResearchPipeline() {
           {/* Academic Transparency Note */}
           <div className="flex items-start gap-2 p-2.5 sm:p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-400">
             <AlertCircle className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-            <div className="text-[11px] sm:text-xs leading-relaxed">
+            <div className="text-[11px] sm:text-xs leading-relaxed text-justify">
               <span className="font-semibold text-slate-300">Scope: </span>
               <span>{THESIS_PROJECT.clinicalImpactDisclaimer}</span>
             </div>

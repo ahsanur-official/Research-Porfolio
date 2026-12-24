@@ -4,7 +4,7 @@ import { ReadingTimeBadge } from "./ReadingTimeBadge";
 
 export function LeadershipSection() {
   return (
-    <section id="leadership" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]">
+    <section id="leadership" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]/78">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="max-w-3xl mb-6 sm:mb-8">
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
@@ -16,7 +16,7 @@ export function LeadershipSection() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
             Leadership & Community
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[68ch]">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[68ch]">
             Fostering competitive programming culture, organizing regional student hackathons, and bridging academia with Bangladesh's IT industry.
           </p>
         </div>
@@ -52,7 +52,7 @@ export function LeadershipSection() {
                     {role.organization}
                   </div>
 
-                  <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed text-left">
+                  <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
                     {role.description}
                   </p>
 

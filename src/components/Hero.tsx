@@ -66,7 +66,7 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
               </div>
 
               {/* Core narrative statements */}
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[65ch]">
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[65ch]">
                 {PROFILE_DATA.heroStatement} Exploring EEG-based Brain-Computer Interfaces, neural signal reconstruction via generative architectures (CycleGAN & Diffusion), AI-assisted neurorehabilitation, and modern full-stack digital systems.
               </p>
 

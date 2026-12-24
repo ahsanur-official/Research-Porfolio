@@ -47,7 +47,7 @@ export function SkillsSection() {
   };
 
   return (
-    <section id="skills" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]">
+    <section id="skills" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]/78">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         {/* Section Header */}
         <div className="max-w-3xl mb-6 sm:mb-8">
@@ -60,7 +60,7 @@ export function SkillsSection() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
             Technical Arsenal
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[68ch]">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[68ch]">
             Categorized technical capabilities grounded in academic research, algorithm engineering, and full-stack software development. Evaluated by practical project execution without arbitrary percentages.
           </p>
         </div>
@@ -89,7 +89,7 @@ export function SkillsSection() {
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-300 mb-2.5 sm:mb-3 leading-relaxed text-left">
+                  <p className="text-xs text-slate-300 mb-2.5 sm:mb-3 leading-relaxed text-justify">
                     {group.description}
                   </p>
 
@@ -122,7 +122,7 @@ export function SkillsSection() {
             {CURRENTLY_LEARNING.map((item) => (
               <div key={item.name} className="p-2.5 sm:p-3 rounded-xl bg-slate-950/80 border border-slate-800">
                 <div className="text-white font-bold text-xs sm:text-sm mb-0.5 sm:mb-1">{item.name}</div>
-                <div className="text-[10px] sm:text-[11px] text-slate-400 font-sans leading-relaxed text-left">{item.description}</div>
+                <div className="text-[10px] sm:text-[11px] text-slate-400 font-sans leading-relaxed text-justify">{item.description}</div>
               </div>
             ))}
           </div>

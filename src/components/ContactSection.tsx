@@ -217,7 +217,7 @@ export function ContactSection({ onOpenCvModal }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+    <section id="contact" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]/72">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         {/* Section Header */}
         <div className="max-w-3xl mb-6 sm:mb-8">
@@ -230,7 +230,7 @@ export function ContactSection({ onOpenCvModal }: ContactSectionProps) {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Let's Build Something Meaningful
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[65ch] text-left">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[65ch] text-justify">
             Interested in AI research collaborations, Brain-Computer Interfaces, intelligent rehabilitation systems, or graduate opportunities? Feel free to connect directly or send a message below.
           </p>
         </div>

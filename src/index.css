@@ -72,7 +72,7 @@
     cursor: text !important;
   }
 
-  /* Clean editorial typography defaults: natural left alignment and balanced headings */
+  /* Balanced editorial typography defaults */
   h1, h2, h3 {
     text-wrap: balance;
   }
@@ -80,6 +80,50 @@
   p {
     text-wrap: pretty;
   }
+
+  .prose-justify,
+  .text-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+
+/* ========================================================
+   Subtle Multi-Layer Atmospheric Page Background Texture
+   ======================================================== */
+.page-bg-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.page-bg-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 16% 12%, color-mix(in srgb, var(--color-accent-primary, #06b6d4) 11%, transparent) 0%, transparent 42%),
+    radial-gradient(circle at 84% 28%, rgba(99, 102, 241, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 48% 84%, color-mix(in srgb, var(--color-accent-light, #22d3ee) 7%, transparent) 0%, transparent 48%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 72px 72px, 72px 72px;
+  background-position: 0 0, 0 0, 0 0, 0 0, -1px -1px, -1px -1px;
+}
+
+.page-bg-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
 }
 
 .font-mono-code {

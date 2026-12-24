@@ -59,7 +59,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <span className="font-mono text-xs font-bold text-rose-400 uppercase tracking-wider block">
               Core Engineering Challenge
             </span>
-            <p className="text-slate-300 leading-relaxed text-left">
+            <p className="text-slate-300 leading-relaxed text-justify">
               {project.fullProblem}
             </p>
           </div>
@@ -68,7 +68,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <span className="font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider block">
               Engineered Solution
             </span>
-            <p className="text-slate-300 leading-relaxed text-left">
+            <p className="text-slate-300 leading-relaxed text-justify">
               {project.fullSolution}
             </p>
           </div>
@@ -93,7 +93,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         )}
 
         {/* Contribution */}
-        <div className="p-4 rounded-xl bg-cyan-950/20 border border-cyan-900/40 text-xs sm:text-sm text-slate-300 leading-relaxed text-left">
+        <div className="p-4 rounded-xl bg-cyan-950/20 border border-cyan-900/40 text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
           <strong className="text-cyan-300 font-mono text-xs block mb-1">
             Lead Developer Responsibilities & Contributions:
           </strong>

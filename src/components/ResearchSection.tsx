@@ -130,7 +130,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
   };
 
   return (
-    <section id="publications" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]">
+    <section id="publications" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]/78">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         {/* Section Header */}
         <div className="mb-6 sm:mb-8">
@@ -147,7 +147,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
               Research & Publications
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[72ch]">
+            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[72ch]">
               Spanning EEG-based Brain-Computer Interfaces (CycleGAN & Diffusion reconstruction, leakage-aware motor imagery benchmarks), multi-modal CT/MRI medical imaging (EfficientNet–Transformer), and explainable machine learning for healthcare and climate early warning.
             </p>
 
@@ -446,7 +446,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                   </div>
 
                   {/* One-Liner Research Summary */}
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed text-left bg-slate-950/70 p-3.5 sm:p-4 rounded-xl border border-slate-800">
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed text-justify bg-slate-950/70 p-3.5 sm:p-4 rounded-xl border border-slate-800">
                     {pub.summary}
                   </p>
 
@@ -537,7 +537,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                           <BookOpen className="w-3.5 h-3.5" />
                           <span>Research Abstract</span>
                         </h4>
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-left bg-slate-950/80 p-3.5 sm:p-4 rounded-xl border border-slate-800">
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify bg-slate-950/80 p-3.5 sm:p-4 rounded-xl border border-slate-800">
                           {pub.abstract}
                         </p>
                       </div>
@@ -557,7 +557,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                               <div className="text-[11px] sm:text-xs font-mono font-bold text-cyan-400">
                                 Contribution 0{cIdx + 1}
                               </div>
-                              <p className="text-xs text-slate-300 leading-relaxed text-left">
+                              <p className="text-xs text-slate-300 leading-relaxed text-justify">
                                 {contrib}
                               </p>
                             </div>

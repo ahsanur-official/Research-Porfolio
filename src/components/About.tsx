@@ -4,7 +4,7 @@ import { ReadingTimeBadge } from "./ReadingTimeBadge";
 
 export function About() {
   return (
-    <section id="about" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+    <section id="about" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]/72">
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-2.5">
           <div>
@@ -27,21 +27,21 @@ export function About() {
           {/* Left Column: Narrative description */}
           <div className="lg:col-span-7 flex flex-col justify-between space-y-5 text-slate-300 leading-relaxed text-sm sm:text-base">
             <div className="space-y-4 max-w-[70ch]">
-              <p className="text-base sm:text-lg text-slate-200 font-medium leading-relaxed text-left">
+              <p className="text-base sm:text-lg text-slate-200 font-medium leading-relaxed text-justify">
                 I am a Computer Science & Engineering undergraduate at{" "}
                 <span className="text-white font-semibold">Pundra University of Science & Technology</span> in Bogura, Bangladesh, maintaining a{" "}
                 <span className="text-cyan-300 font-mono font-bold tabular-nums">3.83 / 4.00 CGPA</span> across 7 semesters, following uninterrupted straight-A distinctions (<span className="text-emerald-300 font-mono font-semibold tabular-nums">GPA 5.00 / 5.00</span> in both HSC & SSC).
               </p>
 
-              <p className="text-left text-slate-300 leading-relaxed">
+              <p className="text-justify text-slate-300 leading-relaxed">
                 My core scientific focus is rooted in <strong className="text-white font-medium">Artificial Intelligence, Data Science, Brain-Computer Interfaces (BCI), and AI-driven Healthcare</strong>. Guided by academic mentors <span className="text-slate-200 font-medium">Md. Habib Ehsanul Hoque</span> (Assistant Professor & Head of CSE) and <span className="text-slate-200 font-medium">Mrittika Mahbub</span> (Assistant Professor), my research spans generative EEG reconstruction (Movement-Aware CycleGAN & Diffusion), multi-modal CT/MRI neuroimaging classification (EfficientNet–Transformer), leakage-aware BCI benchmarking, and explainable ML for public health and climate early warning.
               </p>
 
-              <p className="text-left text-slate-300 leading-relaxed">
+              <p className="text-justify text-slate-300 leading-relaxed">
                 Beyond computational research, I build practical AI and full-stack software systems. From winning <strong className="text-slate-200">CSE FEST Hackathon Champion</strong> with <strong className="text-slate-200">PUB CampusMate</strong> and engineering NASA-dataset-driven mission planners (<strong className="text-slate-200">MARSWAY</strong>, NASA Space Apps <em>Galactic Problem Solver</em>) to developing <strong className="text-slate-200">Medical Image Enhancement</strong> pipelines, <strong className="text-slate-200">Exam Proctor</strong>, and <strong className="text-slate-200">Crypto Chat</strong>, I prioritize mathematical rigour, code clarity, and real-world impact.
               </p>
 
-              <p className="text-left text-slate-300 leading-relaxed">
+              <p className="text-justify text-slate-300 leading-relaxed">
                 In university governance, I serve as the <strong className="text-white font-medium">General Secretary of the PUB Computer & Programming Club (PUB CPC)</strong> for 2026 (having served as Vice President in 2025) and <strong className="text-white font-medium">Convener of the BASIS Students' Forum PUB Chapter</strong> (2025–2026), organizing national-level tech events, programming contests, and mentoring junior cohorts in algorithms and data structures.
               </p>
             </div>
@@ -156,7 +156,7 @@ export function About() {
                 <Compass className="w-4 h-4 text-cyan-400 shrink-0" />
                 <span>Academic Intentions & Target Opportunities</span>
               </div>
-              <p className="text-slate-300 text-xs sm:text-[13px] leading-relaxed text-left">
+              <p className="text-slate-300 text-xs sm:text-[13px] leading-relaxed text-justify">
                 Actively seeking a <strong className="text-white font-medium">Research-Focused Master’s Programme</strong> or <strong className="text-white font-medium">Research Assistantship</strong> in AI-driven neural engineering, biomedical signal processing, and intelligent rehabilitation systems. Also preparing for competitive international graduate scholarships including the Chinese Government Scholarship (CSC) and European fellowships.
               </p>
             </div>
