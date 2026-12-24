@@ -33,7 +33,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           <button
             onClick={onClose}
-            className="p-1.5 sm:p-2 rounded-lg text-slate-400 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors shrink-0"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-xl text-slate-400 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors shrink-0 cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -54,21 +54,21 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         )}
 
         {/* Problem & Solution Architecture */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-xs sm:text-sm">
-          <div className="p-3.5 sm:p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
             <span className="font-mono text-xs font-bold text-rose-400 uppercase tracking-wider block">
               Core Engineering Challenge
             </span>
-            <p className="text-slate-300 leading-relaxed text-justify">
+            <p className="text-slate-300 leading-relaxed text-left">
               {project.fullProblem}
             </p>
           </div>
 
-          <div className="p-3.5 sm:p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+          <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
             <span className="font-mono text-xs font-bold text-cyan-400 uppercase tracking-wider block">
               Engineered Solution
             </span>
-            <p className="text-slate-300 leading-relaxed text-justify">
+            <p className="text-slate-300 leading-relaxed text-left">
               {project.fullSolution}
             </p>
           </div>
@@ -76,14 +76,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         {/* Verified Technical Features */}
         {project.verifiedFeatures && project.verifiedFeatures.length > 0 && (
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <h4 className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4" />
               <span>Verified Engineering Capabilities</span>
             </h4>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-300">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-300">
               {project.verifiedFeatures.map((feature, idx) => (
-                <li key={idx} className="flex items-start gap-2">
+                <li key={idx} className="flex items-start gap-2 text-left">
                   <span className="text-cyan-400 font-mono mt-0.5">›</span>
                   <span>{feature}</span>
                 </li>
@@ -93,7 +93,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         )}
 
         {/* Contribution */}
-        <div className="p-3.5 sm:p-4 rounded-xl bg-cyan-950/20 border border-cyan-900/40 text-xs sm:text-sm text-slate-300 text-justify">
+        <div className="p-4 rounded-xl bg-cyan-950/20 border border-cyan-900/40 text-xs sm:text-sm text-slate-300 leading-relaxed text-left">
           <strong className="text-cyan-300 font-mono text-xs block mb-1">
             Lead Developer Responsibilities & Contributions:
           </strong>
@@ -118,14 +118,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Footer Actions */}
-        <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto">
+        <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-white text-slate-950 hover:bg-slate-200 transition-colors flex-1 sm:flex-none"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg text-xs font-semibold bg-white text-slate-950 hover:bg-slate-200 transition-colors flex-1 sm:flex-none whitespace-nowrap"
               >
                 <Github className="w-4 h-4" />
                 <span>GitHub Repository</span>
@@ -137,7 +137,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/30 transition-colors flex-1 sm:flex-none"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg text-xs font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 hover:text-white transition-colors flex-1 sm:flex-none whitespace-nowrap"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Live Demonstration</span>
@@ -147,7 +147,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           <button
             onClick={onClose}
-            className="text-xs text-slate-400 hover:text-white transition-colors ml-auto sm:ml-0"
+            className="px-3 py-2 min-h-[40px] text-xs text-slate-400 hover:text-white transition-colors ml-auto sm:ml-0 cursor-pointer"
           >
             Close Details
           </button>

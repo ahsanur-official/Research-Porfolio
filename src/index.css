@@ -72,13 +72,13 @@
     cursor: text !important;
   }
 
-  /* Prevent unnatural word spacing gaps while maintaining clean readability */
-  .text-justify {
-    text-align: justify;
-    text-align-last: left;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    word-break: break-word;
+  /* Clean editorial typography defaults: natural left alignment and balanced headings */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 

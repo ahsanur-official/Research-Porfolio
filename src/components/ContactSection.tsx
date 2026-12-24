@@ -217,28 +217,27 @@ export function ContactSection({ onOpenCvModal }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="py-7 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#07090e]">
-      <div className="w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+    <section id="contact" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         {/* Section Header */}
-        <div className="max-w-3xl mb-5">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
-            <div className="text-xs font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-              <span>13. Direct Communication & Academic Referees</span>
+        <div className="max-w-3xl mb-6 sm:mb-8">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+            <div className="text-xs font-mono text-cyan-400 tracking-wide">
+              13. Direct Communication & Academic Referees
             </div>
             <ReadingTimeBadge time="1.5 min" wordCount={290} />
           </div>
-          <h2 className="font-display text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Let's Build Something Meaningful
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl text-justify">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[65ch] text-left">
             Interested in AI research collaborations, Brain-Computer Interfaces, intelligent rehabilitation systems, or graduate opportunities? Feel free to connect directly or send a message below.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Column: Direct Info & References */}
-          <div className="lg:col-span-5 space-y-4 flex flex-col justify-between">
+          <div className="lg:col-span-5 space-y-5 flex flex-col justify-between">
             {/* Contact details card */}
             <div className="p-4 sm:p-6 rounded-2xl border border-cyan-500/40 bg-gradient-to-br from-slate-900/95 via-slate-900/70 to-cyan-950/20 space-y-4 shadow-[0_0_25px_rgba(6,182,212,0.12)] interactive-card">
               <h3 className="text-xs font-mono font-bold text-cyan-300 uppercase tracking-widest">
@@ -261,8 +260,9 @@ export function ContactSection({ onOpenCvModal }: ContactSectionProps) {
                   </div>
                   <button
                     onClick={copyEmail}
-                    className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-white transition-colors shrink-0 cursor-pointer"
+                    className="inline-flex items-center justify-center w-10 h-10 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition-colors shrink-0 cursor-pointer"
                     title="Copy Email Address"
+                    aria-label="Copy Email Address"
                   >
                     {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-slate-400" />}
                   </button>

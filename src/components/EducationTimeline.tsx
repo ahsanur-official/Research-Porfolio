@@ -4,25 +4,24 @@ import { ReadingTimeBadge } from "./ReadingTimeBadge";
 
 export function EducationTimeline() {
   return (
-    <section id="education" className="py-7 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#07090e]">
-      <div className="w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-        <div className="max-w-3xl mb-4 sm:mb-5">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
-            <div className="text-xs font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-              <span>07. Scholastic Foundations & Academic Timeline</span>
+    <section id="education" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+        <div className="max-w-3xl mb-6 sm:mb-8">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+            <div className="text-xs font-mono text-cyan-400 tracking-wide">
+              07. Scholastic Foundations & Academic Timeline
             </div>
             <ReadingTimeBadge time="1.5 min" wordCount={280} />
           </div>
-          <h2 className="font-display text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
             Academic Timeline
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-slate-300 text-justify">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[68ch]">
             A consistent record of top academic distinction (GPA 5.00 in SSC & HSC; CGPA 3.83 in B.Sc CSE), culminating in advanced neural engineering research and peer-reviewed publications.
           </p>
         </div>
 
-        <div className="relative border-l border-cyan-500/30 ml-2.5 sm:ml-8 space-y-3.5 sm:space-y-5 pl-4 sm:pl-8">
+        <div className="relative border-l border-cyan-500/30 ml-2.5 sm:ml-8 space-y-5 sm:space-y-6 pl-4 sm:pl-8">
           {PROFILE_DATA.education.map((edu, idx) => {
             const cardThemes = [
               "border-cyan-500/40 bg-gradient-to-br from-slate-900/95 via-slate-900/70 to-cyan-950/20 shadow-[0_0_25px_rgba(6,182,212,0.12)] hover:border-cyan-400",

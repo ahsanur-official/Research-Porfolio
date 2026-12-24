@@ -9,24 +9,23 @@ export function ResearchPipeline() {
   const currentStepData = THESIS_PROJECT.pipelineSteps.find(s => s.stepNumber === activeStep) || THESIS_PROJECT.pipelineSteps[4];
 
   return (
-    <section id="pipeline" className="py-5 sm:py-6 md:py-8 border-t border-slate-800/80 bg-[#06080d]">
-      <div className="w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+    <section id="pipeline" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         {/* Header */}
-        <div className="max-w-4xl lg:max-w-5xl mb-2.5 sm:mb-3">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1">
-            <div className="text-xs font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-              <span>04. Featured Research Thesis & Architecture</span>
+        <div className="max-w-4xl lg:max-w-5xl mb-6 sm:mb-8">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+            <div className="text-xs font-mono text-cyan-400 tracking-wide">
+              04. Featured Research Thesis & Architecture
             </div>
             <ReadingTimeBadge time="2.5 min" wordCount={450} />
           </div>
-          <h2 className="font-display text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
             {THESIS_PROJECT.title}
           </h2>
-          <div className="mt-1 text-xs font-mono text-cyan-300 font-medium">
+          <div className="mt-1.5 text-xs sm:text-sm font-mono text-cyan-300 font-medium">
             {THESIS_PROJECT.academicContext} · {THESIS_PROJECT.supervision}
           </div>
-          <p className="mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed text-left">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[72ch]">
             {THESIS_PROJECT.overview}
           </p>
         </div>
@@ -73,10 +72,12 @@ export function ResearchPipeline() {
                     }`}
                   >
                     <div className="flex items-center justify-between text-[11px] font-mono mb-1">
-                      <span className={isActive ? "text-cyan-300 font-bold" : "text-slate-500"}>
-                        0{step.stepNumber}
+                      <span className={isActive ? "text-cyan-300 font-bold tabular-nums" : "text-slate-500 tabular-nums"}>
+                        {step.stepNumber < 10 ? `0${step.stepNumber}` : step.stepNumber}
                       </span>
-                      <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-cyan-400 animate-ping shadow-[0_0_8px_rgba(6,182,212,0.8)]" : "bg-slate-700"}`} />
+                      {isActive && (
+                        <span className="text-[10px] font-mono text-cyan-300">Active</span>
+                      )}
                     </div>
                     <div className="text-[11px] sm:text-xs font-semibold leading-tight line-clamp-2">
                       {step.label}
@@ -121,7 +122,7 @@ export function ResearchPipeline() {
                 <button
                   disabled={activeStep <= 1}
                   onClick={() => setActiveStep(prev => Math.max(1, prev - 1))}
-                  className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 border border-slate-800 text-slate-300 hover:text-white disabled:opacity-40 transition-colors"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-3.5 py-2 min-h-[42px] rounded-lg text-xs font-mono bg-slate-900 border border-slate-800 text-slate-300 hover:text-white disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>Prev</span>
@@ -129,7 +130,7 @@ export function ResearchPipeline() {
                 <button
                   disabled={activeStep >= 10}
                   onClick={() => setActiveStep(prev => Math.min(10, prev + 1))}
-                  className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 hover:bg-cyan-500/30 disabled:opacity-40 transition-colors"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-3.5 py-2 min-h-[42px] rounded-lg text-xs font-mono bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 hover:bg-cyan-500/30 disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-3.5 h-3.5" />

@@ -13,36 +13,32 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
   const { activeTheme } = useTheme();
 
   return (
-    <section className={`relative pb-5 sm:pb-8 overflow-hidden ${researchMode ? "pt-6 sm:pt-8" : "pt-20 sm:pt-24"}`}>
-      {/* Colorful ambient glowing backdrops adapting to theme */}
+    <section className={`relative pb-10 sm:pb-14 md:pb-16 overflow-hidden ${researchMode ? "pt-8 sm:pt-10" : "pt-22 sm:pt-28"}`}>
+      {/* Subtle ambient backdrop adapting to theme */}
       <div
         className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[950px] h-[450px] blur-3xl pointer-events-none rounded-full transition-colors duration-700"
         style={{
-          background: `radial-gradient(circle, ${activeTheme.bgAlpha} 0%, rgba(30, 27, 75, 0.15) 50%, transparent 75%)`,
+          background: `radial-gradient(circle, ${activeTheme.bgAlpha} 0%, rgba(30, 27, 75, 0.12) 50%, transparent 75%)`,
         }}
       />
-      <div className="absolute top-10 right-10 w-96 h-96 bg-purple-950/20 blur-3xl pointer-events-none rounded-full" />
-      <div className="absolute bottom-10 left-10 w-80 h-80 bg-slate-900/40 blur-3xl pointer-events-none rounded-full" />
+      <div className="absolute top-10 right-10 w-96 h-96 bg-purple-950/15 blur-3xl pointer-events-none rounded-full" />
+      <div className="absolute bottom-10 left-10 w-80 h-80 bg-slate-900/35 blur-3xl pointer-events-none rounded-full" />
 
       {/* Expanded wide container reaching comfortably towards sides */}
-      <div className="w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-10 xl:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left Column: Academic & Technical Identity, Profile Card & Metrics */}
-          <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between space-y-3.5">
-            <div className="space-y-3">
+          <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between space-y-5">
+            <div className="space-y-4">
               {/* Academic affiliation & Status kicker */}
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono text-cyan-400 font-semibold tracking-wide">
-                <span className={`px-2 sm:px-2.5 py-0.5 rounded-full border shadow-sm ${
-                  researchMode
-                    ? "bg-cyan-500/20 text-cyan-200 border-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.3)] animate-pulse"
-                    : "bg-cyan-950/80 border-cyan-500/50"
-                }`}>
-                  {researchMode ? "🔬 ACADEMIC & RESEARCH VIEW ACTIVE" : "B.Sc in CSE"}
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-cyan-400 font-semibold tracking-wide">
+                <span className={researchMode ? "text-cyan-200" : "text-cyan-300"}>
+                  {researchMode ? "Academic & Research View Active" : "B.Sc in CSE"}
                 </span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
                 <span className="text-slate-300">Pundra University</span>
                 <span aria-hidden="true" className="text-slate-600">·</span>
-                <span className="text-cyan-300 font-bold">CGPA 3.83</span>
+                <span className="text-cyan-300 font-bold tabular-nums">CGPA 3.83 / 4.00</span>
               </div>
 
               {/* Primary Name Display */}
@@ -70,14 +66,14 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
               </div>
 
               {/* Core narrative statements */}
-              <p className="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed text-left max-w-[65ch]">
                 {PROFILE_DATA.heroStatement} Exploring EEG-based Brain-Computer Interfaces, neural signal reconstruction via generative architectures (CycleGAN & Diffusion), AI-assisted neurorehabilitation, and modern full-stack digital systems.
               </p>
 
-              {/* Researcher Profile Mini-Card with Verified Photo & Colorful Metrics */}
-              <div className="relative rounded-2xl border border-cyan-500/50 bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-cyan-950/30 backdrop-blur-md p-3 sm:p-4 shadow-[0_0_25px_rgba(6,182,212,0.15)] hover:border-cyan-400 transition-all overflow-hidden group">
-                <div className="flex items-center gap-3">
-                  <div className="relative shrink-0 w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-cyan-400/80 bg-slate-800 shadow-[0_0_20px_rgba(6,182,212,0.35)]">
+              {/* Researcher Profile Mini-Card with Verified Photo & Metrics */}
+              <div className="relative rounded-2xl border border-cyan-500/40 bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-cyan-950/25 backdrop-blur-md p-4 sm:p-5 shadow-[0_0_20px_rgba(6,182,212,0.1)] hover:border-cyan-400/80 transition-colors overflow-hidden group">
+                <div className="flex items-center gap-3.5">
+                  <div className="relative shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-cyan-400/75 bg-slate-800 shadow-[0_0_16px_rgba(6,182,212,0.25)]">
                     <img
                       src="/assets/images/ahsanur_profile_2026.jpg"
                       alt="Md. Ahsanur Rahaman - AI/ML Researcher"
@@ -88,17 +84,16 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
                   </div>
 
                   <div className="space-y-0.5 min-w-0 flex-1">
-                    <div className="text-[10px] sm:text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5 truncate">
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_rgba(6,182,212,0.8)] shrink-0" />
-                      <span className="truncate">Verified Researcher</span>
+                    <div className="text-[11px] font-mono font-semibold text-cyan-400 tracking-wide truncate">
+                      Undergraduate Researcher · AI & BCI
                     </div>
-                    <h3 className="text-sm xs:text-base sm:text-lg font-extrabold text-white tracking-tight truncate">
+                    <h3 className="text-base sm:text-lg font-extrabold text-white tracking-tight truncate">
                       Md. Ahsanur Rahaman
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-300 font-medium truncate">
+                    <p className="text-xs text-slate-300 font-medium truncate">
                       Dept. of Computer Science & Engineering
                     </p>
-                    <p className="text-[10px] sm:text-xs text-slate-400 truncate">
+                    <p className="text-xs text-slate-400 truncate">
                       Pundra University of Science & Technology
                     </p>
                   </div>
@@ -127,22 +122,22 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
               </div>
             </div>
 
-            {/* CTAs & Quick Connect Strip - fully responsive on mobile */}
-            <div className="space-y-2.5 pt-1">
-              <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2">
+            {/* CTAs & Quick Connect Strip - fully responsive with 44px touch targets */}
+            <div className="space-y-3 pt-1">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5">
                 <a
                   href="#publications"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 hover:from-cyan-300 hover:to-sky-300 shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all active:scale-[0.98] w-full sm:w-auto text-center cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 hover:from-cyan-300 hover:to-sky-300 shadow-[0_0_18px_rgba(6,182,212,0.25)] transition-all active:scale-[0.98] w-full sm:w-auto text-center cursor-pointer whitespace-nowrap"
                 >
                   <BookOpen className="w-4 h-4 shrink-0" />
                   <span>{researchMode ? "Explore Research & Publications" : "Explore Research Papers"}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
 
-                <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center w-full sm:w-auto">
+                <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center w-full sm:w-auto">
                   <a
                     href={researchMode ? "#pipeline" : "#projects"}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 border border-slate-700/80 text-slate-200 hover:text-white hover:border-cyan-500/50 transition-all active:scale-[0.98] text-center cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 border border-slate-700/80 text-slate-200 hover:text-white hover:border-cyan-500/50 transition-all active:scale-[0.98] text-center cursor-pointer whitespace-nowrap"
                   >
                     <span>{researchMode ? "Neural Bypass" : "View Projects"}</span>
                     <ArrowDownRight className="w-3.5 h-3.5 text-slate-400" />
@@ -150,51 +145,50 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
 
                   <button
                     onClick={onOpenCvModal}
-                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-cyan-300 border border-slate-800 hover:border-cyan-500/50 bg-slate-950/60 transition-all text-center cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-cyan-300 border border-slate-800 hover:border-cyan-500/50 bg-slate-950/60 transition-all text-center cursor-pointer whitespace-nowrap"
                     title="Download verified academic Curriculum Vitae"
                   >
                     <Download className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>{researchMode ? "Academic CV" : "CV"}</span>
+                    <span>{researchMode ? "Academic CV" : "View CV"}</span>
                   </button>
                 </div>
               </div>
 
               {/* Social links row */}
-              <div className="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2.5 sm:gap-3 text-slate-400 text-xs">
+              <div className="pt-2.5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-slate-400 text-xs">
                   <a
                     href={PROFILE_DATA.contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 py-1 hover:text-white transition-colors"
                   >
                     <Github className="w-3.5 h-3.5" />
                     <span>GitHub</span>
                   </a>
-                  <span className="text-slate-700">·</span>
+                  <span className="text-slate-700" aria-hidden="true">·</span>
                   <a
                     href={PROFILE_DATA.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1 hover:text-[#0a66c2] transition-colors"
+                    className="inline-flex items-center gap-1.5 py-1 hover:text-[#0a66c2] transition-colors"
                   >
                     <Linkedin className="w-3.5 h-3.5" />
                     <span>LinkedIn</span>
                   </a>
-                  <span className="text-slate-700">·</span>
+                  <span className="text-slate-700" aria-hidden="true">·</span>
                   <a
                     href={`mailto:${PROFILE_DATA.contact.email}`}
-                    className="flex items-center gap-1 hover:text-cyan-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 py-1 hover:text-cyan-400 transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
-                    <span className="hidden xs:inline truncate max-w-[150px] sm:max-w-none">{PROFILE_DATA.contact.email}</span>
+                    <span className="hidden xs:inline truncate max-w-[160px] sm:max-w-none">{PROFILE_DATA.contact.email}</span>
                     <span className="xs:hidden">Email</span>
                   </a>
                 </div>
 
-                <div className="flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2 py-0.5 rounded-lg shadow">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>3 Accepted Papers</span>
+                <div className="font-mono text-[11px] text-emerald-300/90 tabular-nums">
+                  3 Accepted · 2 Submitted · 2 Ongoing
                 </div>
               </div>
             </div>

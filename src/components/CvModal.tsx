@@ -397,7 +397,7 @@ ${PROFILE_DATA.references
                 <h2 className="text-xs font-bold font-mono uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">
                   Personal Statement & Research Objective
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed text-justify">
+                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed text-left">
                   {PROFILE_DATA.personalStatement}
                 </p>
               </section>

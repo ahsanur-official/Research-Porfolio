@@ -4,18 +4,17 @@ import { ReadingTimeBadge } from "./ReadingTimeBadge";
 
 export function About() {
   return (
-    <section id="about" className="py-7 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#07090e]">
-      <div className="w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-4 sm:mb-5 gap-2">
+    <section id="about" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-2.5">
           <div>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
-              <div className="text-xs font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-                <span>01. Background & Academic Trajectory</span>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+              <div className="text-xs font-mono text-cyan-400 tracking-wide">
+                01. Background & Academic Trajectory
               </div>
               <ReadingTimeBadge time="2.5 min" wordCount={480} />
             </div>
-            <h2 className="font-display text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
               About Researcher
             </h2>
           </div>
@@ -24,41 +23,41 @@ export function About() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left Column: Narrative description */}
-          <div className="lg:col-span-7 flex flex-col justify-between space-y-3.5 text-slate-300 leading-relaxed text-sm sm:text-base">
-            <div className="space-y-3">
-              <p className="text-base sm:text-lg text-slate-200 font-medium leading-relaxed text-justify">
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+            <div className="space-y-4 max-w-[70ch]">
+              <p className="text-base sm:text-lg text-slate-200 font-medium leading-relaxed text-left">
                 I am a Computer Science & Engineering undergraduate at{" "}
                 <span className="text-white font-semibold">Pundra University of Science & Technology</span> in Bogura, Bangladesh, maintaining a{" "}
-                <span className="text-cyan-300 font-mono font-bold">3.83 / 4.00 CGPA</span> across 7 semesters, following uninterrupted straight-A distinctions (<span className="text-emerald-300 font-mono font-semibold">GPA 5.00 / 5.00</span> in both HSC & SSC).
+                <span className="text-cyan-300 font-mono font-bold tabular-nums">3.83 / 4.00 CGPA</span> across 7 semesters, following uninterrupted straight-A distinctions (<span className="text-emerald-300 font-mono font-semibold tabular-nums">GPA 5.00 / 5.00</span> in both HSC & SSC).
               </p>
 
-              <p className="text-justify text-slate-300">
+              <p className="text-left text-slate-300 leading-relaxed">
                 My core scientific focus is rooted in <strong className="text-white font-medium">Artificial Intelligence, Data Science, Brain-Computer Interfaces (BCI), and AI-driven Healthcare</strong>. Guided by academic mentors <span className="text-slate-200 font-medium">Md. Habib Ehsanul Hoque</span> (Assistant Professor & Head of CSE) and <span className="text-slate-200 font-medium">Mrittika Mahbub</span> (Assistant Professor), my research spans generative EEG reconstruction (Movement-Aware CycleGAN & Diffusion), multi-modal CT/MRI neuroimaging classification (EfficientNet–Transformer), leakage-aware BCI benchmarking, and explainable ML for public health and climate early warning.
               </p>
 
-              <p className="text-justify text-slate-300">
+              <p className="text-left text-slate-300 leading-relaxed">
                 Beyond computational research, I build practical AI and full-stack software systems. From winning <strong className="text-slate-200">CSE FEST Hackathon Champion</strong> with <strong className="text-slate-200">PUB CampusMate</strong> and engineering NASA-dataset-driven mission planners (<strong className="text-slate-200">MARSWAY</strong>, NASA Space Apps <em>Galactic Problem Solver</em>) to developing <strong className="text-slate-200">Medical Image Enhancement</strong> pipelines, <strong className="text-slate-200">Exam Proctor</strong>, and <strong className="text-slate-200">Crypto Chat</strong>, I prioritize mathematical rigour, code clarity, and real-world impact.
               </p>
 
-              <p className="text-justify text-slate-300">
+              <p className="text-left text-slate-300 leading-relaxed">
                 In university governance, I serve as the <strong className="text-white font-medium">General Secretary of the PUB Computer & Programming Club (PUB CPC)</strong> for 2026 (having served as Vice President in 2025) and <strong className="text-white font-medium">Convener of the BASIS Students' Forum PUB Chapter</strong> (2025–2026), organizing national-level tech events, programming contests, and mentoring junior cohorts in algorithms and data structures.
               </p>
             </div>
 
             {/* Research Methodology Strengths Bar */}
-            <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs font-mono flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 text-slate-400">
+            <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs font-mono flex flex-wrap items-center justify-between gap-2 text-slate-400">
               <span className="text-cyan-400 font-bold flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Academic Tenets:</span>
               </span>
               <span>Patient-Level Holdouts</span>
-              <span className="text-slate-700">·</span>
+              <span className="text-slate-700" aria-hidden="true">·</span>
               <span>Reproducible Ablations</span>
-              <span className="text-slate-700">·</span>
+              <span className="text-slate-700" aria-hidden="true">·</span>
               <span className="text-emerald-400">IEEE Scopus Indexed</span>
-              <span className="text-slate-700">·</span>
+              <span className="text-slate-700" aria-hidden="true">·</span>
               <span className="text-indigo-400">IELTS B2 (6.0)</span>
             </div>
           </div>
@@ -152,12 +151,12 @@ export function About() {
             </div>
 
             {/* Academic Intentions & Target Opportunities Card */}
-            <div className="p-3.5 rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-slate-900/95 via-slate-900/70 to-cyan-950/30 text-xs sm:text-sm space-y-1.5 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
-              <div className="text-xs font-mono font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
-                <Compass className="w-4 h-4 text-cyan-400" />
+            <div className="p-4 sm:p-5 rounded-2xl border border-cyan-500/35 bg-gradient-to-r from-slate-900/95 via-slate-900/70 to-cyan-950/25 text-xs sm:text-sm space-y-2 shadow-[0_0_20px_rgba(6,182,212,0.1)]">
+              <div className="text-xs font-mono font-bold text-cyan-300 tracking-wide flex items-center gap-1.5">
+                <Compass className="w-4 h-4 text-cyan-400 shrink-0" />
                 <span>Academic Intentions & Target Opportunities</span>
               </div>
-              <p className="text-slate-300 text-xs leading-relaxed text-justify">
+              <p className="text-slate-300 text-xs sm:text-[13px] leading-relaxed text-left">
                 Actively seeking a <strong className="text-white font-medium">Research-Focused Master’s Programme</strong> or <strong className="text-white font-medium">Research Assistantship</strong> in AI-driven neural engineering, biomedical signal processing, and intelligent rehabilitation systems. Also preparing for competitive international graduate scholarships including the Chinese Government Scholarship (CSC) and European fellowships.
               </p>
             </div>

@@ -6,6 +6,7 @@ import { ReadingTimeBadge } from "./ReadingTimeBadge";
 
 export function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const [liveOnly, setLiveOnly] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [showAllRepositories, setShowAllRepositories] = useState(false);
 
@@ -22,55 +23,85 @@ export function ProjectsSection() {
   const additionalProjects = PROJECTS_DATA.filter(p => !p.featured);
 
   const filterProject = (p: ProjectItem) => {
-    if (activeCategory === "All") return true;
-    return p.category === activeCategory;
+    const matchesCategory = activeCategory === "All" || p.category === activeCategory;
+    const matchesLive = !liveOnly || Boolean(p.liveDemoUrl);
+    return matchesCategory && matchesLive;
   };
 
+  const getCategoryCount = (cat: ProjectCategory) =>
+    PROJECTS_DATA.filter(
+      (p) => (cat === "All" || p.category === cat) && (!liveOnly || Boolean(p.liveDemoUrl))
+    ).length;
+
+  const liveDemoCount = PROJECTS_DATA.filter((p) => Boolean(p.liveDemoUrl)).length;
   const currentDisplayFeatured = featuredProjects.filter(filterProject);
   const currentDisplayAdditional = additionalProjects.filter(filterProject);
+  const showMarswaySpotlight = currentDisplayFeatured.some(
+    (p) => p.id === "marsway-martian-map"
+  );
 
   return (
-    <section id="projects" className="py-7 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#07090e]">
-      <div className="w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+    <section id="projects" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]">
+      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-4 sm:mb-5 gap-3">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between mb-6 sm:mb-8 gap-4">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
-              <div className="text-xs font-mono text-cyan-400 uppercase tracking-widest flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.8)]" />
-                <span>05. Software & Systems Engineering</span>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+              <div className="text-xs font-mono text-cyan-400 tracking-wide">
+                05. Software & Systems Engineering
               </div>
               <ReadingTimeBadge time="3 min" wordCount={580} />
             </div>
-            <h2 className="font-display text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
               Featured Projects
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-300">
+            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-left">
               Selected production applications, scientific mission tools, compilers, and real-time systems built with modern engineering standards.
             </p>
           </div>
 
-          {/* Category Filter Tabs - Smooth horizontal swipe on mobile */}
-          <div className="flex items-center gap-1 sm:gap-1.5 p-1 bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto max-w-full">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap transition-all shrink-0 ${
-                  activeCategory === cat
-                    ? "bg-cyan-500/20 text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.25)] border border-cyan-500/50 font-semibold"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Interactive Category & Live Preview Filter Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 max-w-full">
+            <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto no-scrollbar max-w-full">
+              {categories.map((cat) => {
+                const count = getCategoryCount(cat);
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`px-3 py-2 min-h-[40px] text-xs font-medium rounded-lg whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
+                      activeCategory === cat
+                        ? "bg-cyan-500/20 text-cyan-200 border border-cyan-500/50 font-semibold"
+                        : "text-slate-400 hover:text-slate-200 border border-transparent"
+                    }`}
+                  >
+                    <span>{cat}</span>
+                    <span className="ml-1 font-mono text-[11px] opacity-75 tabular-nums">({count})</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setLiveOnly((prev) => !prev)}
+              aria-pressed={liveOnly}
+              className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[42px] rounded-xl text-xs font-mono font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                liveOnly
+                  ? "bg-emerald-500/20 border-emerald-400 text-emerald-200"
+                  : "bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700"
+              }`}
+            >
+              <ExternalLink className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <span>Live Demos ({liveDemoCount})</span>
+            </button>
           </div>
         </div>
 
         {/* Featured Project Spotlight: MARSWAY — Martian Map */}
-        {(activeCategory === "All" || activeCategory === "AI & Scientific") && (
-          <div className="mb-4 sm:mb-5 rounded-2xl border border-rose-500/50 bg-gradient-to-br from-slate-900/95 via-slate-900/70 to-rose-950/25 p-3.5 sm:p-6 lg:p-7 shadow-[0_0_35px_rgba(244,63,94,0.18)] hover:border-rose-400/80 transition-all relative overflow-hidden group interactive-card">
+        {showMarswaySpotlight && (
+          <div className="mb-6 rounded-2xl border border-rose-500/45 bg-gradient-to-br from-slate-900/95 via-slate-900/70 to-rose-950/20 p-4 sm:p-6 lg:p-7 shadow-[0_0_28px_rgba(244,63,94,0.14)] hover:border-rose-400/80 transition-colors relative overflow-hidden group interactive-card">
             <div className="absolute top-0 right-0 w-96 h-96 bg-red-950/25 blur-3xl rounded-full pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-center">
@@ -91,29 +122,25 @@ export function ProjectsSection() {
                   Science-Aware Marswalk Mission Planner with NASA Topography Data
                 </p>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-left max-w-[64ch]">
                   Developed an interactive planetary exploration tool calculating terrain slopes, elevation contours, and hazard proximities from authentic NASA planetary datasets to synthesize optimal Marswalk routes for EVA astronauts.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-mono pt-0.5">
-                  <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-slate-950 border border-cyan-500/40 text-cyan-300">
-                    NASA Open Datasets
-                  </span>
-                  <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-slate-950 border border-indigo-500/40 text-indigo-300">
-                    Spatial Path Optimization
-                  </span>
-                  <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-slate-950 border border-emerald-500/40 text-emerald-300">
-                    React + Three.js
-                  </span>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-slate-400 pt-0.5">
+                  <span className="text-cyan-300">NASA Open Datasets</span>
+                  <span aria-hidden="true" className="text-slate-600">·</span>
+                  <span className="text-indigo-300">Spatial Path Optimization</span>
+                  <span aria-hidden="true" className="text-slate-600">·</span>
+                  <span className="text-emerald-300">React + Three.js</span>
                 </div>
 
-                <div className="pt-1.5 grid grid-cols-1 sm:flex sm:items-center gap-2">
+                <div className="pt-2 grid grid-cols-1 sm:flex sm:items-center gap-2.5">
                   <button
                     onClick={() => {
                       const marsway = PROJECTS_DATA.find(p => p.id === "marsway-martian-map");
                       if (marsway) setSelectedProject(marsway);
                     }}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-950 hover:bg-slate-200 transition-colors shadow-sm w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-950 hover:bg-slate-200 transition-colors shadow-sm w-full sm:w-auto whitespace-nowrap"
                   >
                     <span>Inspect Mission Architecture</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -123,7 +150,7 @@ export function ProjectsSection() {
                     href="https://marsway-cyan.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-cyan-500/50 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 hover:text-white transition-colors w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold border border-emerald-500/45 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 hover:text-white transition-colors w-full sm:w-auto whitespace-nowrap"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>Live Preview</span>
@@ -133,7 +160,7 @@ export function ProjectsSection() {
                     href="https://github.com/ahsanur-official/Interplanetary-Survival-Guide-Martian-Map"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-700 bg-slate-900/80 text-slate-200 hover:text-white hover:border-slate-500 transition-colors w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium border border-slate-700 bg-slate-900/80 text-slate-200 hover:text-white hover:border-slate-500 transition-colors w-full sm:w-auto whitespace-nowrap"
                   >
                     <Github className="w-4 h-4" />
                     <span>Source Code</span>
@@ -178,38 +205,45 @@ export function ProjectsSection() {
                 >
                   <div>
                     {/* Metadata */}
-                    <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-1.5 sm:mb-2">
-                      <span className="text-cyan-300 font-semibold">{project.category}</span>
-                      <span aria-hidden="true" className="text-slate-600">·</span>
-                      <span>{project.year}</span>
+                    <div className="flex items-center justify-between gap-2 text-xs font-mono text-slate-400 mb-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="text-cyan-300 font-semibold truncate">{project.category}</span>
+                        <span aria-hidden="true" className="text-slate-600">·</span>
+                        <span>{project.year}</span>
+                      </div>
+                      {project.liveDemoUrl && (
+                        <span className="text-[11px] font-mono text-emerald-400 shrink-0">
+                          Live Deployed
+                        </span>
+                      )}
                     </div>
 
                     <h3 className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-cyan-300 transition-colors">
                       {project.title}
                     </h3>
 
-                    <p className="mt-1 text-xs font-semibold text-slate-300 leading-snug">
+                    <p className="mt-1 text-xs font-semibold text-slate-300 leading-snug text-left">
                       {project.tagline}
                     </p>
 
-                    <p className="mt-1.5 sm:mt-2 text-xs text-slate-400 leading-relaxed text-left line-clamp-3">
+                    <p className="mt-2 text-xs text-slate-400 leading-relaxed text-left line-clamp-3">
                       {project.cvDescription}
                     </p>
                   </div>
 
-                  <div className="mt-3.5 pt-2.5 sm:pt-3 border-t border-slate-800/80">
+                  <div className="mt-4 pt-3 border-t border-slate-800/80">
                     {/* Tech stack */}
-                    <div className="flex flex-wrap gap-1 sm:gap-1.5 mb-2.5 sm:mb-3 text-[10px] sm:text-[11px] font-mono text-slate-400">
-                      {project.technologies.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300"
-                        >
-                          {tech}
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3 text-[11px] font-mono text-slate-400">
+                      {project.technologies.slice(0, 3).map((tech, tIdx) => (
+                        <span key={tech} className="inline-flex items-center gap-2 text-slate-300">
+                          <span>{tech}</span>
+                          {tIdx < Math.min(project.technologies.length, 3) - 1 && (
+                            <span aria-hidden="true" className="text-slate-700">·</span>
+                          )}
                         </span>
                       ))}
                       {project.technologies.length > 3 && (
-                        <span className="px-1.5 py-0.5 text-slate-500">
+                        <span className="text-slate-500">
                           +{project.technologies.length - 3}
                         </span>
                       )}
@@ -219,7 +253,7 @@ export function ProjectsSection() {
                     <div className="flex items-center justify-between gap-2 pt-0.5">
                       <button
                         onClick={() => setSelectedProject(project)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+                        className="inline-flex items-center gap-1.5 py-2 min-h-[40px] text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer"
                       >
                         <span>Technical Details</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -231,10 +265,10 @@ export function ProjectsSection() {
                             href={project.liveDemoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-cyan-300 bg-cyan-950/70 border border-cyan-500/40 hover:border-cyan-400 hover:text-white transition-colors"
+                            className="inline-flex items-center gap-1 px-3 py-2 min-h-[40px] rounded-lg text-xs font-mono font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 hover:border-emerald-400 hover:text-white transition-colors whitespace-nowrap"
                             aria-label={`${project.title} Live Preview`}
                           >
-                            <span>Preview</span>
+                            <span>Live</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         )}
@@ -242,7 +276,7 @@ export function ProjectsSection() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
+                          className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
                           aria-label={`${project.title} on GitHub`}
                         >
                           <Github className="w-4 h-4" />
@@ -269,51 +303,70 @@ export function ProjectsSection() {
 
             <button
               onClick={() => setShowAllRepositories(!showAllRepositories)}
-              className="px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-slate-700 transition-colors self-start sm:self-auto"
+              className="px-4 py-2 min-h-[42px] rounded-xl text-xs font-mono font-medium border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-slate-700 transition-colors self-start sm:self-auto whitespace-nowrap"
             >
               {showAllRepositories ? "Collapse Additional" : `Explore All (${currentDisplayAdditional.length} More)`}
             </button>
           </div>
 
           {showAllRepositories && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 animate-fadeIn">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 animate-fadeIn">
               {currentDisplayAdditional.map((project) => (
                 <div
                   key={project.id}
-                  className="p-3.5 sm:p-4 rounded-xl border border-slate-800/80 bg-slate-950/70 hover:border-cyan-500/50 transition-all flex flex-col justify-between"
+                  className="p-4 sm:p-5 rounded-xl border border-slate-800/80 bg-slate-950/70 hover:border-cyan-500/50 transition-colors flex flex-col justify-between"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1.5">
                       <span className="text-cyan-300">{project.category}</span>
-                      <span>{project.year}</span>
+                      <div className="flex items-center gap-2">
+                        {project.liveDemoUrl && (
+                          <span className="text-emerald-400">Live</span>
+                        )}
+                        <span>{project.year}</span>
+                      </div>
                     </div>
 
                     <h4 className="text-sm sm:text-base font-bold text-white">
                       {project.title}
                     </h4>
 
-                    <p className="mt-1 text-xs text-slate-400 leading-relaxed text-left">
+                    <p className="mt-1.5 text-xs text-slate-400 leading-relaxed text-left">
                       {project.cvDescription}
                     </p>
                   </div>
 
-                  <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between">
+                  <div className="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
                     <button
                       onClick={() => setSelectedProject(project)}
-                      className="text-xs text-cyan-400 hover:underline"
+                      className="text-xs font-medium text-cyan-400 hover:text-cyan-300 py-1.5 min-h-[36px] cursor-pointer"
                     >
                       View Specs
                     </button>
 
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-slate-400 hover:text-white"
-                      aria-label={`${project.title} repository`}
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                    </a>
+                    <div className="flex items-center gap-2">
+                      {project.liveDemoUrl && (
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-emerald-300 bg-emerald-950/50 border border-emerald-500/35 hover:border-emerald-400 hover:text-white transition-colors"
+                          aria-label={`${project.title} live preview`}
+                        >
+                          <span>Preview</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
+                        aria-label={`${project.title} repository`}
+                      >
+                        <Github className="w-4 h-4" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               ))}
