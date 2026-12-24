@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Github, ArrowRight } from "lucide-react";
+import { Github, ArrowRight, ExternalLink } from "lucide-react";
 import { PROJECTS_DATA, ProjectItem, ProjectCategory } from "../data/projects";
 import { ProjectModal } from "./ProjectModal";
 import { ReadingTimeBadge } from "./ReadingTimeBadge";
@@ -120,7 +120,17 @@ export function ProjectsSection() {
                   </button>
 
                   <a
-                    href="https://github.com/Ahsanur01/Marsway"
+                    href="https://marsway-cyan.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-cyan-500/50 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 hover:text-white transition-colors w-full sm:w-auto"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    <span>Live Preview</span>
+                  </a>
+
+                  <a
+                    href="https://github.com/ahsanur-official/Interplanetary-Survival-Guide-Martian-Map"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-700 bg-slate-900/80 text-slate-200 hover:text-white hover:border-slate-500 transition-colors w-full sm:w-auto"
@@ -215,15 +225,29 @@ export function ProjectsSection() {
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
 
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
-                        aria-label={`${project.title} on GitHub`}
-                      >
-                        <Github className="w-4 h-4" />
-                      </a>
+                      <div className="flex items-center gap-1.5">
+                        {project.liveDemoUrl && (
+                          <a
+                            href={project.liveDemoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-cyan-300 bg-cyan-950/70 border border-cyan-500/40 hover:border-cyan-400 hover:text-white transition-colors"
+                            aria-label={`${project.title} Live Preview`}
+                          >
+                            <span>Preview</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
+                          aria-label={`${project.title} on GitHub`}
+                        >
+                          <Github className="w-4 h-4" />
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>

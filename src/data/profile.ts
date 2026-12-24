@@ -35,11 +35,11 @@ export const PROFILE_DATA = {
   shortName: "Ahsanur Rahaman",
   initials: "AR",
   role: "AI/ML Researcher & Computer Science Engineer",
-  tagline: "Exploring Brain-Computer Interfaces, EEG Signal Processing, Deep Learning, Intelligent Rehabilitation Systems, and Modern Software Engineering.",
-  heroStatement: "I build intelligent systems at the intersection of AI, neural signals, and software engineering.",
+  tagline: "Exploring Brain-Computer Interfaces, EEG Signal Processing, Deep Learning, Data Science, Intelligent Healthcare, and Modern Software Engineering.",
+  heroStatement: "I build intelligent systems at the intersection of AI, neural signals, data science, and software engineering.",
   personalStatement:
-    "Motivated Computer Science and Engineering student specializing in Artificial Intelligence for Brain-Computer Interfaces and neurorehabilitation. My research focuses on EEG-based motor imagery, deep learning for neural signal analysis, healthy-like EEG reconstruction, and AI-assisted digital neural bypass systems for post-stroke motor rehabilitation. Experienced with CNN, LSTM, generative models (CycleGAN, Diffusion), EEG signal processing, and research-oriented projects. Seeking a research-focused Master's programme to advance my work in AI-driven neural engineering and intelligent rehabilitation systems.",
-  
+    "Motivated Computer Science and Engineering undergraduate with a strong interest in Artificial Intelligence, Data Science, Data Analytics, and Brain-Computer Interfaces (BCIs). Experienced in research-oriented projects involving EEG signal processing, machine learning, deep learning, data analysis, and web development. My research interests include neural signal processing, EEG-based motor imagery, healthy-like EEG reconstruction, generative AI, and AI-driven healthcare solutions. Skilled in Python, C/C++, Java, JavaScript, SQL, NumPy, Pandas, Scikit-learn, TensorFlow, and PyTorch, with practical experience in data preprocessing, feature engineering, statistical analysis, model evaluation, and data visualization. I am passionate about solving real-world problems through technology, developing data-driven solutions, and contributing to innovative AI and research projects.",
+
   personalInfo: {
     dateOfBirth: "27/01/2003",
     nationality: "Bangladeshi",
@@ -55,7 +55,7 @@ export const PROFILE_DATA = {
     address: "Bogura & Joypurhat, Bangladesh",
     github: "https://github.com/ahsanur-official",
     linkedin: "https://www.linkedin.com/in/md-ahsanur-rahaman/",
-    portfolio: "https://ahsanur-portfolio.netlify.app/",
+    portfolio: "https://md-ahsanur-rahaman.vercel.app/",
   },
 
   academicMetrics: {
@@ -81,11 +81,11 @@ export const PROFILE_DATA = {
       degree: "B.Sc in Computer Science and Engineering",
       institution: "Pundra University of Science & Technology",
       location: "Bogura, Bangladesh",
-      duration: "01/2023 – Ongoing",
+      duration: "2023 – 2026",
       grade: "CGPA 3.83 (Up to 7th Semester) / 4.00",
       details: [
-        "Specializing in Artificial Intelligence for Brain-Computer Interfaces (BCI) and Neurorehabilitation",
-        "Conducted research on CycleGAN & Diffusion-based EEG signal reconstruction for Motor Imagery & Parkinson's Disease detection",
+        "Specializing in Artificial Intelligence, Data Science, Brain-Computer Interfaces (BCI), and AI-driven Healthcare",
+        "Conducted research across CycleGAN & Diffusion EEG reconstruction, Medical Imaging (CT/MRI), and Explainable ML",
         "Elected General Secretary (2026) & Vice President (2025) of PUB Computer & Programming Club (PUB CPC)",
         "Convener (2025–2026) & Executive Member (2024–2025) of BASIS Students' Forum (PUB Chapter)"
       ]
@@ -94,7 +94,7 @@ export const PROFILE_DATA = {
       degree: "Higher Secondary Certificate (HSC)",
       institution: "Govt. Shah Sultan College",
       location: "Bogura, Bangladesh",
-      duration: "07/2019 – 12/2020",
+      duration: "2019 – 2020",
       grade: "GPA 5.00 / 5.00",
       details: [
         "Science Group with rigorous mathematics, physics, and chemistry foundations",
@@ -105,7 +105,7 @@ export const PROFILE_DATA = {
       degree: "Secondary School Certificate (SSC)",
       institution: "Akhlas Shibpur Shampur B.L. High School",
       location: "Khetlal, Joypurhat, Bangladesh",
-      duration: "01/2017 – 12/2018",
+      duration: "2017 – 2018",
       grade: "GPA 5.00 / 5.00",
       details: [
         "Science Group with outstanding distinction in analytical and science curricula",
@@ -163,7 +163,7 @@ export const PROFILE_DATA = {
     },
     {
       name: "Mrittika Mahbub",
-      title: "Lecturer",
+      title: "Assistant Professor",
       department: "Department of Computer Science and Engineering",
       institution: "Pundra University of Science & Technology",
       location: "Bogura, Bangladesh",

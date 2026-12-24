@@ -28,12 +28,61 @@ export interface ProjectItem {
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
+    id: "pub-campusmate",
+    title: "PUB CampusMate (Team_HAIL_HYDRA)",
+    category: "AI & Scientific",
+    filterCategory: "ai-scientific",
+    tagline: "Smart Campus Companion with AI · Hackathon Project",
+    cvDescription: "Smart AI-based campus companion for Daily Helping Hand, Academic Planning, Course Registration, and AI Helpdesk.",
+    fullProblem:
+      "University students frequently juggle fragmented portals for course registration, academic schedules, campus notices, and routine academic guidance without an intelligent unified assistant.",
+    fullSolution:
+      "Built an AI-powered smart campus companion for Pundra University students combining an AI Helpdesk, academic planning tools, guided course registration workflows, and daily student assistance.",
+    verifiedFeatures: [
+      "AI Helpdesk providing instant campus, syllabus, and departmental guidance",
+      "Academic planning dashboard for schedules, deadlines, and semester progress",
+      "Guided course registration helper & daily campus utility toolkit",
+      "Responsive modern web interface built under competitive hackathon conditions"
+    ],
+    technologies: ["AI / LLM Integration", "React.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    myContribution:
+      "Core system architecture, AI helpdesk workflow integration, and student-centric academic planning UI with Team_HAIL_HYDRA.",
+    year: 2026,
+    featured: true,
+    githubUrl: "https://github.com/ahsanur-official",
+    liveDemoUrl: "https://pub-campus-mate.vercel.app/"
+  },
+  {
+    id: "medical-image-enhancement",
+    title: "Medical Image Enhancement for Diagnosis Support",
+    category: "AI & Scientific",
+    filterCategory: "ai-scientific",
+    tagline: "Digital Image Processing Sessional · Clinical Enhancement Pipeline",
+    cvDescription: "Developed a medical image enhancement pipeline using denoising, CLAHE, contrast enhancement, and edge-preserving techniques.",
+    fullProblem:
+      "Clinical radiographs and diagnostic scans often suffer from acquisition noise, poor contrast, and blurred anatomical boundaries that obscure subtle clinical findings.",
+    fullSolution:
+      "Engineered a structured medical image enhancement pipeline combining noise suppression, Contrast Limited Adaptive Histogram Equalization (CLAHE), contrast stretching, and edge-preserving filtering to sharpen diagnostic detail without amplifying artifacts.",
+    verifiedFeatures: [
+      "Multi-stage noise reduction preserving subtle structural anatomy",
+      "CLAHE local contrast enhancement for low-contrast medical scans",
+      "Edge-preserving smoothing and boundary sharpening filters",
+      "Quantitative image quality comparison before and after enhancement"
+    ],
+    technologies: ["Python", "OpenCV", "CLAHE", "Digital Image Processing", "NumPy", "Matplotlib"],
+    myContribution:
+      "Designed and implemented the full preprocessing, CLAHE, denoising, and visual diagnostic comparison pipeline for the DIP Sessional course.",
+    year: 2026,
+    featured: true,
+    githubUrl: "https://github.com/ahsanur-official/Medical-Image-Enhancement"
+  },
+  {
     id: "marsway-martian-map",
-    title: "MARSWAY — Martian Map",
+    title: "MARSWAY — Martian Map (Team UnknownX)",
     category: "AI & Scientific",
     filterCategory: "ai-scientific",
     tagline: "Science-Aware Marswalk Mission Planner with NASA Data",
-    cvDescription: "Developed a NASA-data-based interactive Mars mission planner with optimized route selection.",
+    cvDescription: "A NASA-data-based interactive Mars mission planner with optimized route selection.",
     fullProblem:
       "Planning human EVA (extravehicular activity) routes across Martian terrain demands calculating terrain slopes, hazard proximity, resource availability, and solar exposure while avoiding fatal rover/astronaut traps.",
     fullSolution:
@@ -44,61 +93,63 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Solar and distance telemetry estimates for EVA planners",
       "Responsive canvas interface with planetary coordinate mapping"
     ],
-    technologies: ["NASA Open Datasets", "JavaScript", "HTML5 Canvas", "Spatial Algorithms", "CSS3"],
+    technologies: ["NASA Open Datasets", "JavaScript", "React", "Spatial Algorithms", "Tailwind CSS"],
     myContribution:
-      "Architected core routing graph algorithms, integrated NASA orbital telemetry coordinates, designed the dark interplanetary mission control interface.",
-    year: 2025,
+      "Architected core routing graph algorithms, integrated NASA orbital telemetry coordinates, and designed the interplanetary mission control interface with Team UnknownX.",
+    year: 2026,
     featured: true,
     githubUrl: "https://github.com/ahsanur-official/Interplanetary-Survival-Guide-Martian-Map",
+    liveDemoUrl: "https://marsway-cyan.vercel.app/",
     image: "/assets/images/marsway_mission_map_1791200571783.jpg"
   },
   {
-    id: "crypto-chat",
-    title: "Crypto Chat",
-    category: "Systems & Compilers",
-    filterCategory: "systems",
-    tagline: "Secure Real-Time Messaging with Modern Cryptography",
-    cvDescription: "Developed a secure real-time chat system using modern encryption and authentication techniques.",
+    id: "exam-proctor-hackathon",
+    title: "Exam Proctor (Hackathon)",
+    category: "AI & Scientific",
+    filterCategory: "ai-scientific",
+    tagline: "Online Examination Proctoring System with Face Detection",
+    cvDescription: "Developed a browser-based exam proctoring system with webcam monitoring, face detection, violation tracking, and automated exam submission.",
     fullProblem:
-      "Conventional messaging protocols often expose metadata and plaintext payloads across intermediate servers without end-to-end mathematical verification.",
+      "Remote academic assessments struggle to maintain exam integrity when students switch tabs, leave the camera frame, or receive unauthorized off-screen assistance.",
     fullSolution:
-      "Constructed a secure client-server real-time chat application embedding cryptographic primitives for key exchange, authenticated sessions, and payload encryption.",
+      "Engineered a browser-based AI exam proctoring platform that continuously monitors candidate presence via webcam face detection, logs behavioral violations in real time, and triggers automated exam submission upon threshold breaches.",
     verifiedFeatures: [
-      "End-to-end payload encryption & cipher validation",
-      "Session-based cryptographic authentication",
-      "Real-time bidirectional message dispatch",
-      "Tamper-resistant message verification checks"
+      "Live webcam feed with real-time browser face detection",
+      "Automated violation detection and timestamped incident tracking",
+      "Tab-switch and focus-loss alerts with strike limits",
+      "Automated exam submission when integrity thresholds are exceeded"
     ],
-    technologies: ["Node.js", "WebSocket / Real-Time", "Cryptography", "JavaScript", "Express"],
+    technologies: ["JavaScript", "Computer Vision / Face Detection", "WebRTC / Webcam API", "HTML5", "CSS3"],
     myContribution:
-      "Implemented encryption and decryption routines, session token lifecycle, and secure socket event handlers.",
-    year: 2026,
-    featured: true,
-    githubUrl: "https://github.com/ahsanur-official/CryptoGraphy-Latest-Project"
-  },
-  {
-    id: "khalierror-lang",
-    title: "KhaliError-Lang",
-    category: "Systems & Compilers",
-    filterCategory: "systems",
-    tagline: "Custom Programming Language & Compiler Pipeline",
-    cvDescription: "Designed a custom programming language to explore lexical analysis, parsing, and code generation for the Compiler Design Sessional Course.",
-    fullProblem:
-      "Understanding compiler stages requires hands-on syntax tokenization, context-free grammar parsing, symbol table resolution, and AST evaluation.",
-    fullSolution:
-      "Designed and implemented a domain-specific toy programming language with structured lexer, parser, custom syntax rules, syntax error reporting, and intermediate execution.",
-    verifiedFeatures: [
-      "Lexical analyzer identifying tokens, keywords, and numeric literals",
-      "Recursive descent parser generating Abstract Syntax Trees (AST)",
-      "Symbol table management with variable scoping and type validation",
-      "Detailed compiler error reporting with line/column diagnostic output"
-    ],
-    technologies: ["Compiler Design", "C / C++", "Lexical Analysis", "Context-Free Grammars", "AST"],
-    myContribution:
-      "Constructed grammar specifications, token stream parser, symbol table datastructure, and runtime evaluator for the course project.",
+      "Implemented browser webcam monitoring, face-presence detection checks, violation strike tracker, and automated submission engine.",
     year: 2025,
     featured: true,
-    githubUrl: "https://github.com/ahsanur-official/KhaliError-Lang"
+    githubUrl: "https://github.com/ahsanur-official/Exam-Prcotoring"
+  },
+  {
+    id: "daily-task-tracker",
+    title: "Daily Task Tracker",
+    category: "Web & Full Stack",
+    filterCategory: "web",
+    tagline: "Task & Productivity Management with Firebase Cloud Persistence",
+    cvDescription: "A responsive task-management application with Firebase data storage.",
+    fullProblem:
+      "Modern students and researchers need frictionless daily task prioritization without cumbersome overhead or loss of real-time sync across devices.",
+    fullSolution:
+      "Engineered an intuitive single-page productivity dashboard with real-time Firebase Firestore synchronization, task status filtering, and progress tracking.",
+    verifiedFeatures: [
+      "Real-time task synchronization across clients via Firebase",
+      "Status categorization (Pending, In Progress, Completed)",
+      "Priority tagging and deadline tracking",
+      "Optimistic UI updates for zero perceptible latency"
+    ],
+    technologies: ["React.js", "Firebase Firestore", "JavaScript", "Tailwind CSS", "Netlify"],
+    myContribution:
+      "Built client state management, Firebase CRUD data handlers, and clean responsive layout.",
+    year: 2026,
+    featured: true,
+    githubUrl: "https://github.com/ahsanur-official/Daily-Task-Tracker",
+    liveDemoUrl: "https://dailytasktrackerbd.netlify.app/"
   },
   {
     id: "writer-ahona-web",
@@ -122,31 +173,131 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Full frontend & backend architecture, typographic scale tuning, reading experience optimization, and responsive design.",
     year: 2026,
     featured: true,
-    githubUrl: "https://github.com/ahsanur-official/Writer-Ahona-Web"
+    githubUrl: "https://github.com/ahsanur-official/Writer-Ahona-Web",
+    liveDemoUrl: "https://ahona-islam.vercel.app/"
   },
   {
-    id: "daily-task-tracker",
-    title: "Daily Task Tracker",
-    category: "Web & Full Stack",
-    filterCategory: "web",
-    tagline: "Task & Productivity Management with Firebase Cloud Persistence",
-    cvDescription: "Developed a responsive task-management application with Firebase data storage.",
+    id: "crypto-chat",
+    title: "Crypto Chat",
+    category: "Systems & Compilers",
+    filterCategory: "systems",
+    tagline: "Secure Real-Time Messaging with Modern Cryptography",
+    cvDescription: "A secure real-time chat system using encryption and authentication techniques.",
     fullProblem:
-      "Modern students and researchers need frictionless daily task prioritization without cumbersome overhead or loss of real-time sync across devices.",
+      "Conventional messaging protocols often expose metadata and plaintext payloads across intermediate servers without end-to-end mathematical verification.",
     fullSolution:
-      "Engineered an intuitive single-page productivity dashboard with real-time Firebase Firestore synchronization, task status filtering, and progress tracking.",
+      "Constructed a secure client-server real-time chat application embedding cryptographic primitives for key exchange, authenticated sessions, and payload encryption.",
     verifiedFeatures: [
-      "Real-time task synchronization across clients via Firebase",
-      "Status categorization (Pending, In Progress, Completed)",
-      "Priority tagging and deadline tracking",
-      "Optimistic UI updates for zero perceptible latency"
+      "End-to-end payload encryption & cipher validation",
+      "Session-based cryptographic authentication",
+      "Real-time bidirectional message dispatch",
+      "Tamper-resistant message verification checks"
     ],
-    technologies: ["React.js", "Firebase Firestore", "JavaScript", "CSS3 / Tailwind", "Local Storage"],
+    technologies: ["Node.js", "WebSocket / Real-Time", "Cryptography", "JavaScript", "Express"],
     myContribution:
-      "Built client state management, Firebase CRUD data handlers, and clean responsive layout.",
+      "Implemented encryption and decryption routines, session token lifecycle, and secure socket event handlers.",
     year: 2026,
     featured: true,
-    githubUrl: "https://github.com/ahsanur-official/Daily-Task-Tracker"
+    githubUrl: "https://github.com/ahsanur-official/CryptoGraphy-Latest-Project"
+  },
+  {
+    id: "chroma-studio",
+    title: "Chroma Studio",
+    category: "Developer Utilities",
+    filterCategory: "utilities",
+    tagline: "Color Palette & Gradient Generator",
+    cvDescription: "Web-based tool for generating, customizing, and exploring color palettes.",
+    fullProblem:
+      "Designers and frontend engineers need instant color harmony generation, custom gradient builders, and copy-ready CSS/HEX values without ad clutter.",
+    fullSolution:
+      "Engineered a sleek web-based color studio computing harmonious palettes, customizable CSS gradients, and instant HEX/RGB/HSL exports.",
+    verifiedFeatures: [
+      "Instant palette generation with color-locking workflow",
+      "Custom gradient composer with live CSS code export",
+      "HEX, RGB, and HSL format conversion & one-click copy",
+      "Responsive dark studio interface deployed on Netlify"
+    ],
+    technologies: ["JavaScript", "Color Theory Math", "CSS Gradients", "HTML5", "Netlify"],
+    myContribution:
+      "Designed and developed the full palette generation engine, gradient workbench, and responsive UI.",
+    year: 2026,
+    featured: true,
+    githubUrl: "https://github.com/ahsanur-official",
+    liveDemoUrl: "https://chroma-studio-bd.netlify.app/"
+  },
+  {
+    id: "personal-finance-tracker",
+    title: "Personal Finance Tracker",
+    category: "Web & Full Stack",
+    filterCategory: "web",
+    tagline: "Personal Budget & Expense Management Application",
+    cvDescription: "Finance management web application for tracking income, expenses, transactions, and budgets.",
+    fullProblem:
+      "Managing student and household finances requires straightforward income/expense logging, transaction history, and clear visual budget summaries.",
+    fullSolution:
+      "Created a clean personal finance management web app for logging income and expenses, tracking categorized transactions, and monitoring real-time balance analytics.",
+    verifiedFeatures: [
+      "Income and expense transaction ledger with instant balance updates",
+      "Category-wise budget breakdown and spending summaries",
+      "Transaction filtering, search, and clean reporting",
+      "Responsive web dashboard deployed on Netlify"
+    ],
+    technologies: ["React.js", "JavaScript", "Charting & Analytics", "Tailwind CSS", "Local Storage"],
+    myContribution:
+      "Developed ledger state management, financial balance calculators, visual charts, and deployment.",
+    year: 2025,
+    featured: true,
+    githubUrl: "https://github.com/ahsanur-official",
+    liveDemoUrl: "https://personalfinancetrackerbd.netlify.app/"
+  },
+  // Additional verified projects & repositories
+  {
+    id: "khalierror-lang",
+    title: "KhaliError-Lang",
+    category: "Systems & Compilers",
+    filterCategory: "systems",
+    tagline: "Custom Programming Language & Compiler Pipeline",
+    cvDescription: "Designed a custom programming language to explore lexical analysis, parsing, and code generation for the Compiler Design Sessional Course.",
+    fullProblem:
+      "Understanding compiler stages requires hands-on syntax tokenization, context-free grammar parsing, symbol table resolution, and AST evaluation.",
+    fullSolution:
+      "Designed and implemented a domain-specific toy programming language with structured lexer, parser, custom syntax rules, syntax error reporting, and intermediate execution.",
+    verifiedFeatures: [
+      "Lexical analyzer identifying tokens, keywords, and numeric literals",
+      "Recursive descent parser generating Abstract Syntax Trees (AST)",
+      "Symbol table management with variable scoping and type validation",
+      "Detailed compiler error reporting with line/column diagnostic output"
+    ],
+    technologies: ["Compiler Design", "C / C++", "Lexical Analysis", "Context-Free Grammars", "AST"],
+    myContribution:
+      "Constructed grammar specifications, token stream parser, symbol table datastructure, and runtime evaluator for the course project.",
+    year: 2025,
+    featured: false,
+    githubUrl: "https://github.com/ahsanur-official/KhaliError-Lang"
+  },
+  {
+    id: "my-weather-app-2",
+    title: "My Weather App 2.0",
+    category: "Mobile",
+    filterCategory: "mobile",
+    tagline: "Cross-Platform Weather Application with Real-Time Meteorological API",
+    cvDescription: "Developed a Flutter weather application using real-time API data and location-based forecasts for the Mobile Application Development Sessional Course.",
+    fullProblem:
+      "Mobile weather monitoring requires managing asynchronous network fetching, device geolocation permissions, offline caching, and responsive cross-platform layout rendering.",
+    fullSolution:
+      "Developed a fluid Flutter mobile client that consumes real-time weather APIs to deliver hourly forecasts, humidity, wind velocity, and UV metrics with dynamic climate animations.",
+    verifiedFeatures: [
+      "Real-time GPS device location lookup and city search",
+      "Dynamic weather graphics reacting to local atmospheric conditions",
+      "Multi-day forecast breakdown with high/low temperature curves",
+      "Robust offline fallback caching for recent searches"
+    ],
+    technologies: ["Flutter", "Dart", "REST API", "Geolocation", "State Management"],
+    myContribution:
+      "Built mobile state architecture, OpenWeatherMap API integration, and custom weather card UI widgets.",
+    year: 2025,
+    featured: false,
+    githubUrl: "https://github.com/ahsanur-official/My-Weather-App-2.0"
   },
   {
     id: "aa-game-station",
@@ -169,7 +320,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     myContribution:
       "Designed game architecture, collision mathematics, responsive canvas sizing, and hub UI.",
     year: 2026,
-    featured: true,
+    featured: false,
     githubUrl: "https://github.com/ahsanur-official/AA-Game-Station"
   },
   {
@@ -193,65 +344,8 @@ export const PROJECTS_DATA: ProjectItem[] = [
     myContribution:
       "Sole developer. Built conversion engines, input sanitization routines, and rapid keyboard-friendly interface.",
     year: 2026,
-    featured: true,
+    featured: false,
     githubUrl: "https://github.com/ahsanur-official/ASCII-Converter"
-  },
-  {
-    id: "my-weather-app-2",
-    title: "My Weather App 2.0",
-    category: "Mobile",
-    filterCategory: "mobile",
-    tagline: "Cross-Platform Weather Application with Real-Time Meteorological API",
-    cvDescription: "Developed a Flutter weather application using real-time API data and location-based forecasts for the Mobile Application Development Sessional Course.",
-    fullProblem:
-      "Mobile weather monitoring requires managing asynchronous network fetching, device geolocation permissions, offline caching, and responsive cross-platform layout rendering.",
-    fullSolution:
-      "Developed a fluid Flutter mobile client that consumes real-time weather APIs to deliver hourly forecasts, humidity, wind velocity, and UV metrics with dynamic climate animations.",
-    verifiedFeatures: [
-      "Real-time GPS device location lookup and city search",
-      "Dynamic weather graphics reacting to local atmospheric conditions",
-      "Multi-day forecast breakdown with high/low temperature curves",
-      "Robust offline fallback caching for recent searches"
-    ],
-    technologies: ["Flutter", "Dart", "REST API", "Geolocation", "State Management"],
-    myContribution:
-      "Built mobile state architecture, OpenWeatherMap API integration, and custom weather card UI widgets.",
-    year: 2025,
-    featured: true,
-    githubUrl: "https://github.com/ahsanur-official/My-Weather-App-2.0"
-  },
-  // Additional verified projects from profile
-  {
-    id: "personal-finance-tracker",
-    title: "Personal Finance Tracker",
-    category: "Web & Full Stack",
-    filterCategory: "web",
-    tagline: "Budget Analytics & Expense Categorization Dashboard",
-    cvDescription: "Analytical finance tracking system calculating cash flow and visual expenditure breakdown.",
-    fullProblem: "Managing student and household finances requires straightforward expense tagging and visual budget analysis.",
-    fullSolution: "Created a lightweight financial tracker with category breakdowns, monthly spending analytics, and balance summaries.",
-    verifiedFeatures: ["Income/expense transaction ledger", "Category breakdown charts", "Exportable records"],
-    technologies: ["React.js", "Chart.js", "Local Storage", "CSS3"],
-    myContribution: "Created ledger logic, financial balance calculators, and summary visualizers.",
-    year: 2025,
-    featured: false,
-    githubUrl: "https://github.com/ahsanur-official"
-  },
-  {
-    id: "color-palette-generator",
-    title: "Color Palette Generator",
-    category: "Developer Utilities",
-    filterCategory: "utilities",
-    tagline: "CSS Harmony & Color Scheme Discovery Engine",
-    cvDescription: "Interactive web utility generating complementary, monochromatic, and triadic palettes.",
-    fullProblem: "Designers and frontend engineers need instant color harmony generation with exportable CSS and HEX values.",
-    fullSolution: "Engineered a rapid palette engine computing mathematical color distances and generating accessible color sets.",
-    verifiedFeatures: ["Spacebar palette generator", "HEX/RGB/HSL conversion", "Lock color feature", "CSS export"],
-    technologies: ["JavaScript", "Color Theory Math", "HTML5", "CSS3"],
-    myContribution: "Full developer of color generation logic and UI.",
-    year: 2025,
-    featured: false,
-    githubUrl: "https://github.com/ahsanur-official"
   },
   {
     id: "smart-atm-cash-access",
@@ -265,54 +359,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     verifiedFeatures: ["State machine for ATM screens", "PIN hashing simulation", "Receipt generator"],
     technologies: ["C++ / OOP", "Data Structures", "Transaction State Machine"],
     myContribution: "Designed transaction state logic, error recovery routines, and account validation rules.",
-    year: 2024,
-    featured: false,
-    githubUrl: "https://github.com/ahsanur-official"
-  },
-  {
-    id: "classroom-dashboard",
-    title: "Classroom Dashboard",
-    category: "Web & Full Stack",
-    filterCategory: "web",
-    tagline: "Academic Portal for Course Schedules and Material Distribution",
-    cvDescription: "University student dashboard for class routines, assignment deadlines, and notices.",
-    fullProblem: "Disorganized university WhatsApp groups cause missed assignment deadlines and lost course notes.",
-    fullSolution: "Designed a centralized academic timetable and noticeboard portal tailored for the CSE department batch.",
-    verifiedFeatures: ["Daily schedule timetable", "Assignment countdown timer", "Syllabus file repository"],
-    technologies: ["React.js", "Firebase", "Tailwind CSS"],
-    myContribution: "Designed schedule visualizer and notice distribution system for student cohort.",
-    year: 2025,
-    featured: false,
-    githubUrl: "https://github.com/ahsanur-official"
-  },
-  {
-    id: "pub-campus-aide",
-    title: "PUB Campus Aide",
-    category: "Web & Full Stack",
-    filterCategory: "web",
-    tagline: "Student Utility Platform for Pundra University",
-    cvDescription: "Campus utility system coordinating student resources, club events, and department contacts.",
-    fullProblem: "Students lack unified access to club announcements, laboratory guidelines, and faculty contact info.",
-    fullSolution: "Engineered an all-in-one portal providing verified campus directories, club membership forms, and event announcements.",
-    verifiedFeatures: ["Faculty directory lookup", "Club registration workflows", "Campus map guide"],
-    technologies: ["HTML5", "CSS3", "JavaScript", "JSON Data"],
-    myContribution: "Coordinated content, implemented responsive navigation, and deployed portal.",
-    year: 2025,
-    featured: false,
-    githubUrl: "https://github.com/ahsanur-official"
-  },
-  {
-    id: "prime-number-analyzer",
-    title: "Prime Number & Algorithm Utility",
-    category: "Developer Utilities",
-    filterCategory: "utilities",
-    tagline: "Number Theory & Prime Factorization Toolkit",
-    cvDescription: "Algorithmic utility demonstrating Sieve of Eratosthenes and high-efficiency primality testing.",
-    fullProblem: "Visualizing algorithmic time complexities in competitive programming and number theory.",
-    fullSolution: "Constructed an interactive visualization showing step-by-step prime generation and prime factor decomposition.",
-    verifiedFeatures: ["Sieve algorithm step visualizer", "Prime factorization calculator", "Range prime counter"],
-    technologies: ["C++", "JavaScript", "Computational Mathematics"],
-    myContribution: "Algorithm optimization and visual step rendering.",
     year: 2024,
     featured: false,
     githubUrl: "https://github.com/ahsanur-official"

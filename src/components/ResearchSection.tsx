@@ -12,7 +12,8 @@ import {
   FileCode,
   Tag,
   Filter,
-  ShieldCheck
+  ShieldCheck,
+  FlaskConical
 } from "lucide-react";
 import { PUBLICATIONS_DATA, Publication } from "../data/publications";
 import { ReadingTimeBadge } from "./ReadingTimeBadge";
@@ -25,16 +26,42 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
   const [expandedId, setExpandedId] = useState<string | null>("ieee-csde-2026-cyclegan");
   const [copiedBibtexId, setCopiedBibtexId] = useState<string | null>(null);
   const [copiedCitationId, setCopiedCitationId] = useState<string | null>(null);
-  const [activeFilter, setActiveFilter] = useState<"all" | "accepted" | "cyclegan" | "diffusion">("all");
+  const [activeFilter, setActiveFilter] = useState<
+    "all" | "accepted" | "submitted" | "ongoing" | "bci" | "medical-xai"
+  >("all");
+
+  const isPaperAccepted = (status: Publication["status"]) =>
+    status === "Accepted" || status === "Accepted & Presented";
 
   const filteredPubs = useMemo(() => {
     return PUBLICATIONS_DATA.filter((pub) => {
-      if (activeFilter === "accepted") return pub.status === "Accepted";
-      if (activeFilter === "cyclegan") return pub.tags.includes("CycleGAN") || pub.title.includes("CycleGAN");
-      if (activeFilter === "diffusion") return pub.tags.includes("Diffusion Models") || pub.title.includes("Diffusion");
+      if (activeFilter === "accepted") return isPaperAccepted(pub.status);
+      if (activeFilter === "submitted") return pub.status === "Submitted";
+      if (activeFilter === "ongoing") return pub.status === "Ongoing";
+      if (activeFilter === "bci")
+        return pub.tags.includes("BCI") || pub.tags.includes("EEG") || pub.tags.includes("CycleGAN");
+      if (activeFilter === "medical-xai")
+        return (
+          pub.tags.includes("Medical Imaging") ||
+          pub.tags.includes("Explainable AI") ||
+          pub.tags.includes("Healthcare AI")
+        );
       return true;
     });
   }, [activeFilter]);
+
+  const acceptedCount = useMemo(
+    () => PUBLICATIONS_DATA.filter((p) => isPaperAccepted(p.status)).length,
+    []
+  );
+  const submittedCount = useMemo(
+    () => PUBLICATIONS_DATA.filter((p) => p.status === "Submitted").length,
+    []
+  );
+  const ongoingCount = useMemo(
+    () => PUBLICATIONS_DATA.filter((p) => p.status === "Ongoing").length,
+    []
+  );
 
   const handleCopyCitation = (pub: Publication) => {
     const citation = `${pub.authors.join(", ")}. "${pub.title}." ${pub.venueFull}, ${pub.year} [${pub.status} - ${pub.length}].`;
@@ -49,6 +76,13 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
     setTimeout(() => setCopiedBibtexId(null), 2500);
   };
 
+  const getFooterAccreditation = (pub: Publication) => {
+    if (pub.venue === "IEEE CSDE 2026") return "IEEE Xplore · Scopus Indexed";
+    if (isPaperAccepted(pub.status)) return "Peer-Reviewed Conference";
+    if (pub.status === "Submitted") return "Under Peer Review";
+    return "Ongoing Research Track";
+  };
+
   return (
     <section id="publications" className="py-7 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#06080d]">
       <div className="w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-10 xl:px-12">
@@ -61,13 +95,13 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                 {researchMode ? "01. Primary Scholarly Works · Peer-Reviewed Focus" : "02. Peer-Reviewed Scholarly Contributions"}
               </span>
             </div>
-            <ReadingTimeBadge time="3.5 min" wordCount={680} />
+            <ReadingTimeBadge time="4.5 min" wordCount={920} />
           </div>
           <h2 className="font-display text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Research & Publications
           </h2>
           <p className="mt-1 text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed text-justify">
-            Investigating generative deep learning architectures (CycleGAN and Denoising Diffusion Probabilistic Models), EEG signal reconstruction, Brain-Computer Interfaces, and digital neural bypass rehabilitation systems.
+            Spanning EEG-based Brain-Computer Interfaces (CycleGAN & Diffusion reconstruction, leakage-aware motor imagery benchmarks), multi-modal CT/MRI medical imaging (EfficientNet–Transformer), and explainable machine learning for healthcare and climate early warning.
           </p>
 
           {/* Academic Peer-Review Accreditation Badge Strip */}
@@ -75,37 +109,37 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
             <div className="p-2 sm:p-2.5 rounded-xl bg-slate-900/90 border border-emerald-500/40 text-emerald-300 flex items-center gap-2 shadow-sm">
               <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
               <div className="min-w-0">
-                <div className="font-bold text-[11px] truncate">IEEE CSDE 2026</div>
-                <div className="text-[10px] text-slate-400 truncate">Accepted · Scopus Indexed</div>
+                <div className="font-bold text-[11px] truncate">{acceptedCount} Accepted Papers</div>
+                <div className="text-[10px] text-slate-400 truncate">IEEE CSDE · RICRF · ICFAR</div>
               </div>
             </div>
 
             <div className="p-2 sm:p-2.5 rounded-xl bg-slate-900/90 border border-amber-500/40 text-amber-300 flex items-center gap-2 shadow-sm">
               <Clock className="w-4 h-4 text-amber-400 shrink-0" />
               <div className="min-w-0">
-                <div className="font-bold text-[11px] truncate">ICEEICT 2027</div>
-                <div className="text-[10px] text-slate-400 truncate">Submitted / Under Review</div>
+                <div className="font-bold text-[11px] truncate">{submittedCount} Submitted</div>
+                <div className="text-[10px] text-slate-400 truncate">ICEEICT 2027 (EEG & PD)</div>
               </div>
             </div>
 
-            <div className="p-2 sm:p-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 text-cyan-300 flex items-center gap-2 shadow-sm">
-              <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
+            <div className="p-2 sm:p-2.5 rounded-xl bg-slate-900/90 border border-sky-500/40 text-sky-300 flex items-center gap-2 shadow-sm">
+              <FlaskConical className="w-4 h-4 text-sky-400 shrink-0" />
               <div className="min-w-0">
-                <div className="font-bold text-[11px] truncate">180 Holdout Pairs</div>
-                <div className="text-[10px] text-slate-400 truncate">Patient-Level Validation</div>
+                <div className="font-bold text-[11px] truncate">{ongoingCount} Ongoing XAI</div>
+                <div className="text-[10px] text-slate-400 truncate">Diabetes & Climate ML</div>
               </div>
             </div>
 
             <div className="p-2 sm:p-2.5 rounded-xl bg-slate-900/90 border border-indigo-500/40 text-indigo-300 flex items-center gap-2 shadow-sm">
-              <Award className="w-4 h-4 text-indigo-400 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-indigo-400 shrink-0" />
               <div className="min-w-0">
-                <div className="font-bold text-[11px] truncate">OpenNeuro ds008768</div>
-                <div className="text-[10px] text-slate-400 truncate">282 Clinical Records</div>
+                <div className="font-bold text-[11px] truncate">Leakage-Free Splits</div>
+                <div className="text-[10px] text-slate-400 truncate">Patient & Temporal CV</div>
               </div>
             </div>
           </div>
 
-          {/* Interactive Topic Filters */}
+          {/* Interactive Topic & Status Filters */}
           <div className="mt-3.5 flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-mono">
             <span className="text-slate-400 text-[11px] flex items-center gap-1 mr-1">
               <Filter className="w-3.5 h-3.5 text-cyan-400" />
@@ -119,7 +153,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                   : "bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
               }`}
             >
-              All Papers ({PUBLICATIONS_DATA.length})
+              All Works ({PUBLICATIONS_DATA.length})
             </button>
             <button
               onClick={() => setActiveFilter("accepted")}
@@ -129,27 +163,47 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                   : "bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
               }`}
             >
-              Accepted ({PUBLICATIONS_DATA.filter(p => p.status === "Accepted").length})
+              Accepted ({acceptedCount})
             </button>
             <button
-              onClick={() => setActiveFilter("cyclegan")}
+              onClick={() => setActiveFilter("submitted")}
               className={`px-3 py-1.5 rounded-lg border transition-all text-xs cursor-pointer ${
-                activeFilter === "cyclegan"
+                activeFilter === "submitted"
+                  ? "bg-amber-500/20 border-amber-400 text-amber-200 font-bold shadow-[0_0_12px_rgba(245,158,11,0.25)]"
+                  : "bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+              }`}
+            >
+              Submitted ({submittedCount})
+            </button>
+            <button
+              onClick={() => setActiveFilter("ongoing")}
+              className={`px-3 py-1.5 rounded-lg border transition-all text-xs cursor-pointer ${
+                activeFilter === "ongoing"
+                  ? "bg-sky-500/20 border-sky-400 text-sky-200 font-bold shadow-[0_0_12px_rgba(14,165,233,0.25)]"
+                  : "bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+              }`}
+            >
+              Ongoing ({ongoingCount})
+            </button>
+            <button
+              onClick={() => setActiveFilter("bci")}
+              className={`px-3 py-1.5 rounded-lg border transition-all text-xs cursor-pointer ${
+                activeFilter === "bci"
                   ? "bg-indigo-500/20 border-indigo-400 text-indigo-200 font-bold shadow-[0_0_12px_rgba(99,102,241,0.25)]"
                   : "bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
               }`}
             >
-              CycleGAN & BCI ({PUBLICATIONS_DATA.filter(p => p.tags.includes("CycleGAN") || p.title.includes("CycleGAN")).length})
+              BCI & EEG
             </button>
             <button
-              onClick={() => setActiveFilter("diffusion")}
+              onClick={() => setActiveFilter("medical-xai")}
               className={`px-3 py-1.5 rounded-lg border transition-all text-xs cursor-pointer ${
-                activeFilter === "diffusion"
+                activeFilter === "medical-xai"
                   ? "bg-purple-500/20 border-purple-400 text-purple-200 font-bold shadow-[0_0_12px_rgba(168,85,247,0.25)]"
                   : "bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
               }`}
             >
-              Diffusion & PD ({PUBLICATIONS_DATA.filter(p => p.tags.includes("Diffusion Models") || p.title.includes("Diffusion")).length})
+              Medical & XAI
             </button>
           </div>
         </div>
@@ -158,12 +212,16 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
         <div className="space-y-3.5 sm:space-y-5">
           {filteredPubs.map((pub, index) => {
             const isExpanded = expandedId === pub.id;
-            const isAccepted = pub.status === "Accepted";
+            const isAccepted = isPaperAccepted(pub.status);
+            const isOngoing = pub.status === "Ongoing";
 
-            const cardTheme =
-              index === 0
-                ? "border-cyan-500/50 bg-gradient-to-br from-slate-900/95 via-cyan-950/25 to-slate-900/90 shadow-[0_0_30px_rgba(6,182,212,0.18)] hover:border-cyan-400"
-                : "border-purple-500/50 bg-gradient-to-br from-slate-900/95 via-purple-950/25 to-slate-900/90 shadow-[0_0_30px_rgba(168,85,247,0.18)] hover:border-purple-400";
+            const cardThemes = [
+              "border-cyan-500/50 bg-gradient-to-br from-slate-900/95 via-cyan-950/25 to-slate-900/90 shadow-[0_0_30px_rgba(6,182,212,0.16)] hover:border-cyan-400",
+              "border-emerald-500/45 bg-gradient-to-br from-slate-900/95 via-emerald-950/20 to-slate-900/90 shadow-[0_0_25px_rgba(16,185,129,0.14)] hover:border-emerald-400",
+              "border-indigo-500/45 bg-gradient-to-br from-slate-900/95 via-indigo-950/25 to-slate-900/90 shadow-[0_0_25px_rgba(99,102,241,0.14)] hover:border-indigo-400",
+              "border-purple-500/45 bg-gradient-to-br from-slate-900/95 via-purple-950/25 to-slate-900/90 shadow-[0_0_25px_rgba(168,85,247,0.14)] hover:border-purple-400"
+            ];
+            const cardTheme = cardThemes[index % cardThemes.length];
 
             return (
               <article
@@ -180,10 +238,18 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                         className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] sm:text-xs font-bold uppercase tracking-wider ${
                           isAccepted
                             ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/60 shadow-[0_0_12px_rgba(16,185,129,0.3)]"
+                            : isOngoing
+                            ? "bg-sky-500/20 text-sky-300 border border-sky-500/60 shadow-[0_0_12px_rgba(14,165,233,0.25)]"
                             : "bg-amber-500/20 text-amber-300 border border-amber-500/60 shadow-[0_0_12px_rgba(245,158,11,0.3)]"
                         }`}
                       >
-                        {isAccepted ? <CheckCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
+                        {isAccepted ? (
+                          <CheckCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                        ) : isOngoing ? (
+                          <FlaskConical className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                        ) : (
+                          <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                        )}
                         <span>{pub.status}</span>
                       </span>
 
@@ -194,6 +260,12 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                       {pub.isExtended && (
                         <span className="font-bold text-cyan-300 px-2 py-0.5 rounded-md bg-cyan-950/80 border border-cyan-500/70 text-[11px] sm:text-xs">
                           [Extended]
+                        </span>
+                      )}
+
+                      {pub.authors[0]?.toLowerCase().includes("ahsanur") && (
+                        <span className="font-bold text-emerald-300 px-2 py-0.5 rounded-md bg-emerald-950/80 border border-emerald-500/60 text-[11px] sm:text-xs">
+                          First Author
                         </span>
                       )}
 
@@ -211,7 +283,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                     "{pub.title}."
                   </h3>
 
-                  {/* Venue Full Name + Ethics Note */}
+                  {/* Venue Full Name + Note */}
                   <div className="space-y-1">
                     <div className="text-xs sm:text-sm font-mono text-cyan-300/90 font-medium">
                       {pub.venueFull}
@@ -290,7 +362,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                     <div className="grid grid-cols-1 sm:flex items-center gap-2">
                       <button
                         onClick={() => setExpandedId(isExpanded ? null : pub.id)}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-cyan-500/60 transition-all shadow-sm w-full sm:w-auto"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-cyan-500/60 transition-all shadow-sm w-full sm:w-auto cursor-pointer"
                         aria-expanded={isExpanded}
                       >
                         <BookOpen className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
@@ -300,7 +372,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
 
                       <button
                         onClick={() => handleCopyCitation(pub)}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors w-full sm:w-auto"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors w-full sm:w-auto cursor-pointer"
                       >
                         {copiedCitationId === pub.id ? (
                           <>
@@ -317,7 +389,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                     </div>
 
                     <div className="text-[10px] sm:text-xs font-mono text-slate-400 text-right sm:text-left">
-                      Scopus Indexed
+                      {getFooterAccreditation(pub)}
                     </div>
                   </div>
                 </div>
@@ -325,11 +397,11 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                 {/* Collapsible Abstract & Deep Dive */}
                 {isExpanded && (
                   <div className="border-t border-slate-800 bg-[#070b16] p-3.5 sm:p-6 lg:p-7 space-y-3.5 sm:space-y-4 animate-fadeIn">
-                    {/* Official Conference Abstract */}
+                    {/* Official Abstract */}
                     <div>
                       <h4 className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest mb-1.5 flex items-center gap-2">
                         <BookOpen className="w-3.5 h-3.5" />
-                        <span>Official Conference Abstract</span>
+                        <span>Research Abstract</span>
                       </h4>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify bg-slate-950/80 p-3 sm:p-4 rounded-xl border border-slate-800">
                         {pub.abstract}
@@ -368,7 +440,7 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
                         </h4>
                         <button
                           onClick={() => handleCopyBibtex(pub)}
-                          className="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
+                          className="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer"
                         >
                           <Copy className="w-3 h-3" />
                           <span>{copiedBibtexId === pub.id ? "Copied" : "Copy"}</span>

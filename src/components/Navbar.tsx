@@ -240,7 +240,7 @@ export function Navbar({ researchMode, onToggleResearchMode, onOpenCvModal }: Na
             <div className="p-3 sm:p-3.5 rounded-xl border border-cyan-500/30 bg-gradient-to-r from-slate-950 via-slate-900 to-cyan-950/30 flex items-center gap-3">
               <div className="w-12 h-12 rounded-lg overflow-hidden border border-cyan-400/50 shrink-0 bg-slate-800 shadow-[0_0_10px_rgba(6,182,212,0.2)]">
                 <img
-                  src="/assets/images/ahsanur_main.jpg"
+                  src="/assets/images/ahsanur_profile_2026.jpg"
                   alt="Md. Ahsanur Rahaman"
                   className="w-full h-full object-cover object-top"
                   referrerPolicy="no-referrer"

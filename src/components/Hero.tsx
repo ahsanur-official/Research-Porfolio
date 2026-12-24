@@ -79,7 +79,7 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
                 <div className="flex items-center gap-3">
                   <div className="relative shrink-0 w-14 h-14 xs:w-16 xs:h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl overflow-hidden border-2 border-cyan-400/80 bg-slate-800 shadow-[0_0_20px_rgba(6,182,212,0.35)]">
                     <img
-                      src="/assets/images/ahsanur_main.jpg"
+                      src="/assets/images/ahsanur_profile_2026.jpg"
                       alt="Md. Ahsanur Rahaman - AI/ML Researcher"
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       referrerPolicy="no-referrer"
@@ -114,7 +114,7 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
 
                   {/* Research Papers Metric Box: Emerald */}
                   <div className="p-1.5 sm:p-2 rounded-xl bg-gradient-to-br from-emerald-950/60 to-slate-950 border border-emerald-500/50 shadow-[0_0_12px_rgba(16,185,129,0.18)]">
-                    <div className="text-xs sm:text-sm md:text-base font-mono font-extrabold text-emerald-300">04</div>
+                    <div className="text-xs sm:text-sm md:text-base font-mono font-extrabold text-emerald-300">07</div>
                     <div className="text-[9px] sm:text-[10px] text-emerald-400/80 font-mono mt-0.5">Research Papers</div>
                   </div>
 
@@ -194,7 +194,7 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
 
                 <div className="flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2 py-0.5 rounded-lg shadow">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>2 Accepted Papers</span>
+                  <span>3 Accepted Papers</span>
                 </div>
               </div>
             </div>

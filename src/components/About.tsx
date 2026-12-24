@@ -20,7 +20,7 @@ export function About() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm font-mono text-cyan-400/90 font-medium">
-            Pundra University of Science & Technology · B.Sc in CSE (01/2023 – Ongoing)
+            Pundra University of Science & Technology · B.Sc in CSE (2023 – 2026)
           </p>
         </div>
 
@@ -35,11 +35,11 @@ export function About() {
               </p>
 
               <p className="text-justify text-slate-300">
-                My core scientific focus is rooted in <strong className="text-white font-medium">Artificial Intelligence for Brain-Computer Interfaces (BCI)</strong> and intelligent neurorehabilitation. Guided by academic mentors <span className="text-slate-200 font-medium">Md. Habib Ehsanul Hoque</span> (Head of CSE) and <span className="text-slate-200 font-medium">Mrittika Mahbub</span> (Lecturer), my research investigates how generative adversarial networks (Movement-Aware CycleGAN) and diffusion probabilistic models reconstruct high-fidelity, healthy-like EEG patterns from impaired stroke and Parkinson's disease cohorts.
+                My core scientific focus is rooted in <strong className="text-white font-medium">Artificial Intelligence, Data Science, Brain-Computer Interfaces (BCI), and AI-driven Healthcare</strong>. Guided by academic mentors <span className="text-slate-200 font-medium">Md. Habib Ehsanul Hoque</span> (Assistant Professor & Head of CSE) and <span className="text-slate-200 font-medium">Mrittika Mahbub</span> (Assistant Professor), my research spans generative EEG reconstruction (Movement-Aware CycleGAN & Diffusion), multi-modal CT/MRI neuroimaging classification (EfficientNet–Transformer), leakage-aware BCI benchmarking, and explainable ML for public health and climate early warning.
               </p>
 
               <p className="text-justify text-slate-300">
-                Beyond computational neuroscience, I operate as a versatile software engineer who bridges algorithmic models with tangible software platforms. From engineering NASA-dataset-driven mission planners (<strong className="text-slate-200">MARSWAY</strong>, winning <em>Galactic Problem Solver</em> at NASA Space Apps) to architecting cryptographic chat engines (<strong className="text-slate-200">Crypto Chat</strong>) and custom programming languages (<strong className="text-slate-200">KhaliError-Lang</strong>), I prioritize mathematical rigour, code clarity, and architectural integrity.
+                Beyond computational research, I build practical AI and full-stack software systems. From winning <strong className="text-slate-200">CSE FEST Hackathon Champion</strong> with <strong className="text-slate-200">PUB CampusMate</strong> and engineering NASA-dataset-driven mission planners (<strong className="text-slate-200">MARSWAY</strong>, NASA Space Apps <em>Galactic Problem Solver</em>) to developing <strong className="text-slate-200">Medical Image Enhancement</strong> pipelines, <strong className="text-slate-200">Exam Proctor</strong>, and <strong className="text-slate-200">Crypto Chat</strong>, I prioritize mathematical rigour, code clarity, and real-world impact.
               </p>
 
               <p className="text-justify text-slate-300">

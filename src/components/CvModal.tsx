@@ -10,32 +10,31 @@ import {
   Sparkles,
   ZoomIn,
   ZoomOut,
-  RotateCcw,
-  ChevronLeft,
-  ChevronRight
+  RotateCcw
 } from "lucide-react";
 import { PROFILE_DATA } from "../data/profile";
 import { PUBLICATIONS_DATA } from "../data/publications";
-import { ACHIEVEMENTS } from "../data/experience";
+import { ACHIEVEMENTS, CERTIFICATIONS, LEADERSHIP_ROLES, VOLUNTEERING_ACTIVITIES } from "../data/experience";
 
 interface CvModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-export const CV_PDF_URL = "/assets/aistudio/Md._Ahsanur_Rahaman_CV_39202be9.pdf";
+export const CV_PDF_URL = "/assets/aistudio/Md._Ahsanur_Rahaman_CV_9c4e436f.pdf";
 export const CV_DOWNLOAD_FILENAME = "Md._Ahsanur_Rahaman_CV.pdf";
 
 const CV_PAGES = [
-  { pageNum: 1, src: "/assets/cv-page-1.png", title: "Page 1: Profile, Personal Statement, Education & Publications" },
-  { pageNum: 2, src: "/assets/cv-page-2.png", title: "Page 2: Selected Projects, Skills, Languages & Leadership" },
-  { pageNum: 3, src: "/assets/cv-page-3.png", title: "Page 3: Honors, Certifications, Volunteering & References" },
+  { pageNum: 1, src: "/assets/cv-page-1.png", title: "Page 1: Profile, Personal Statement, Education & Accepted Publications" },
+  { pageNum: 2, src: "/assets/cv-page-2.png", title: "Page 2: Submitted/Ongoing Research & Selected Projects" },
+  { pageNum: 3, src: "/assets/cv-page-3.png", title: "Page 3: Languages, Digital/Soft Skills, Leadership & Honors" },
+  { pageNum: 4, src: "/assets/cv-page-4.png", title: "Page 4: Honors, Certifications, Volunteering & Academic References" },
 ];
 
 export function CvModal({ isOpen, onClose }: CvModalProps) {
   const [viewMode, setViewMode] = useState<"document" | "text">("document");
   const [zoomLevel, setZoomLevel] = useState<number>(100);
-  const [activePage, setActivePage] = useState<"all" | 1 | 2 | 3>("all");
+  const [activePage, setActivePage] = useState<"all" | 1 | 2 | 3 | 4>("all");
   const [copied, setCopied] = useState(false);
 
   // Close on ESC
@@ -70,11 +69,11 @@ export function CvModal({ isOpen, onClose }: CvModalProps) {
   const copyCvText = () => {
     const cvText = `
 MD. AHSANUR RAHAMAN — CURRICULUM VITAE
-AI/ML Researcher & Computer Science Engineer
-Bogura, Bangladesh | Permanent Address: ${PROFILE_DATA.personalInfo.permanentAddress}
+B.Sc in CSE | Pundra University of Science & Technology, Bogura, Bangladesh
+Address: ${PROFILE_DATA.personalInfo.permanentAddress}
 Email: ${PROFILE_DATA.contact.email} | Phone/WhatsApp: ${PROFILE_DATA.contact.phone}
 LinkedIn: ${PROFILE_DATA.contact.linkedin} | GitHub: ${PROFILE_DATA.contact.github} | Portfolio: ${PROFILE_DATA.contact.portfolio}
-Date of Birth: ${PROFILE_DATA.personalInfo.dateOfBirth} | Nationality: ${PROFILE_DATA.personalInfo.nationality}
+Date of Birth: ${PROFILE_DATA.personalInfo.dateOfBirth} | Nationality: ${PROFILE_DATA.personalInfo.nationality} | Gender: Male
 
 ========================================================================
 PERSONAL STATEMENT
@@ -84,58 +83,55 @@ ${PROFILE_DATA.personalStatement}
 ========================================================================
 EDUCATION
 ========================================================================
-1. B.Sc in Computer Science and Engineering (2023 – Ongoing)
+1. B.Sc in Computer Science and Engineering (2023 – 2026)
    Pundra University of Science & Technology, Bogura, Bangladesh
-   Grade: CGPA 3.83 (Up to 7th Semester) / 4.00
-   Focus: Artificial Intelligence, Brain-Computer Interfaces, Neural Signal Processing
+   Final grade: CGPA 3.83 (Up to 7th Semester) / 4.00
 
 2. Higher Secondary Certificate (HSC) (2019 – 2020)
    Govt. Shah Sultan College, Bogura, Bangladesh
-   Grade: GPA 5.00 / 5.00 | Group: Science
+   Final grade: GPA 5.00 / 5.00
 
 3. Secondary School Certificate (SSC) (2017 – 2018)
    Akhlas Shibpur Shampur B.L. High School, Khetlal, Joypurhat, Bangladesh
-   Grade: GPA 5.00 / 5.00 | Group: Science
+   Final grade: GPA 5.00 / 5.00
 
 ========================================================================
 PUBLICATIONS & CONFERENCES
 ========================================================================
-1. [Md. Masjidul Islam, Md. Ahsanur Rahaman, Mrittika Mahbub]
-   "Reference-Conditioned Healthy-Like EEG Reconstruction Using Movement-Aware CycleGAN for Motor Imagery BCI."
-   Conference, RICRF 2026, 5 Pages | Status: Accepted
-
-2. [Md. Masjidul Islam, Md. Ahsanur Rahaman, Mrittika Mahbub]
-   "Reference-Conditioned Healthy-Like EEG Reconstruction Using Movement-Aware CycleGAN for Motor Imagery BCI." [Extended]
-   Conference, IEEE CSDE 2026, 6 Pages | Status: Accepted (Scopus-Indexed)
-
-3. [Md. Masjidul Islam, Md. Ahsanur Rahaman, Mrittika Mahbub, Suraiya Jahan]
-   "Reference-Conditioned Diffusion-Based EEG Reconstruction for Parkinson's Disease Detection: A Comparative Evaluation with Transformer and Self-Supervised Baselines."
-   Conference, ICEEICT 2027, 6 Pages | Status: Submitted
-
-4. [Md. Masjidul Islam, Md. Ahsanur Rahaman, Mrittika Mahbub, Suraiya Jahan]
-   "Reference-Conditioned Diffusion-Based EEG Reconstruction for Parkinson's Disease Detection: A Comparative Study of Transformer and Self-Supervised Learning Methods Using Six-Fold Subject-Level Cross-Validation." [Extended]
-   Journal, Computers in Biology and Medicine, 10 Pages | Status: Submitted
+${PUBLICATIONS_DATA.map(
+  (pub, i) =>
+    `${i + 1}. [${pub.authors.join(", ")}]\n   "${pub.title}."${pub.isExtended ? " [Extended]" : ""}\n   ${pub.venue}, ${pub.length} | Status: ${pub.status}`
+).join("\n\n")}
 
 ========================================================================
 HONORS & ACHIEVEMENTS
 ========================================================================
-- 2026: Hackathon Champion — CSE FEST 2026, Department of CSE, Pundra University
-- 2025: Galactic Problem Solver — NASA Space Apps Challenge (Project MARSWAY)
-- 2025: Hackathon Winner (Special Category) — CSE FEST, Department of CSE, PUB
-- 2025: Runner-Up (Debate) — CSE FEST, Department of CSE, PUB
-- 2024: Winner — CSE Department Logo Contest, Department of CSE, PUB
-- 2023: 1st Runner-Up — PUPC Beginner's Programming Contest, Department of CSE, PUB
+${ACHIEVEMENTS.map((a) => `- ${a.year}: ${a.title} — ${a.organization}`).join("\n")}
+
+========================================================================
+LEADERSHIP & ORGANIZATIONAL ROLES
+========================================================================
+${LEADERSHIP_ROLES.map((r) => `- ${r.period}: ${r.role} — ${r.organization}`).join("\n")}
+
+========================================================================
+CERTIFICATES & COURSES
+========================================================================
+${CERTIFICATIONS.map((c) => `- [${c.date}] ${c.title} — ${c.issuer}`).join("\n")}
+
+========================================================================
+VOLUNTEERING & ACTIVITIES
+========================================================================
+${VOLUNTEERING_ACTIVITIES.map((v) => `- ${v.year}: ${v.roleOrActivity} — ${v.organization}`).join("\n")}
 
 ========================================================================
 ACADEMIC REFERENCES
 ========================================================================
-1. Md. Habib Ehsanul Hoque, Assistant Professor & Head (CSE)
-   Pundra University of Science & Technology, Bogura, Bangladesh
-   Email: ehsanamil@gmail.com | Phone: +880 1786 044388
-
-2. Mrittika Mahbub, Lecturer (CSE)
-   Pundra University of Science & Technology, Bogura, Bangladesh
-   Email: mrittikatania@gmail.com | Phone: +880 1701 577906
+${PROFILE_DATA.references
+  .map(
+    (ref, idx) =>
+      `${idx + 1}. ${ref.name}, ${ref.title} (CSE)\n   ${ref.institution}, ${ref.location}\n   Email: ${ref.email} | Phone: ${ref.phone}`
+  )
+  .join("\n\n")}
     `.trim();
 
     navigator.clipboard.writeText(cvText);
@@ -160,7 +156,7 @@ ACADEMIC REFERENCES
                 Official Curriculum Vitae — Md. Ahsanur Rahaman
               </h2>
               <p className="text-[10px] text-slate-400 font-mono hidden xs:block">
-                Verified 3-Page Academic & Engineering Dossier
+                Updated 4-Page Academic & Engineering Dossier
               </p>
             </div>
           </div>
@@ -198,7 +194,7 @@ ACADEMIC REFERENCES
               href={CV_PDF_URL}
               download={CV_DOWNLOAD_FILENAME}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 hover:from-cyan-300 hover:to-sky-300 shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all active:scale-95 cursor-pointer"
-              title="Download official PDF CV"
+              title="Download official 4-page PDF CV"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
               <span>Download PDF</span>
@@ -241,7 +237,7 @@ ACADEMIC REFERENCES
         {viewMode === "document" && (
           <div className="px-3.5 sm:px-6 py-1.5 bg-[#080d18] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono shrink-0">
             {/* Page selection pills */}
-            <div className="flex items-center gap-1 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1 text-[11px]">
               <span className="text-slate-400 mr-1 hidden sm:inline">Show:</span>
               <button
                 onClick={() => setActivePage("all")}
@@ -251,12 +247,12 @@ ACADEMIC REFERENCES
                     : "text-slate-400 hover:text-white hover:bg-slate-800"
                 }`}
               >
-                All 3 Pages
+                All 4 Pages
               </button>
               {CV_PAGES.map((p) => (
                 <button
                   key={p.pageNum}
-                  onClick={() => setActivePage(p.pageNum as 1 | 2 | 3)}
+                  onClick={() => setActivePage(p.pageNum as 1 | 2 | 3 | 4)}
                   className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                     activePage === p.pageNum
                       ? "bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/50"
@@ -303,7 +299,7 @@ ACADEMIC REFERENCES
         {/* Modal Body: Active View */}
         <div className="flex-1 w-full h-full overflow-y-auto bg-[#07090e] flex flex-col">
           {viewMode === "document" ? (
-            /* OFFICIAL FULL HIGH-RES DOCUMENT PREVIEW (NO CHROME BLOCK) */
+            /* OFFICIAL FULL 4-PAGE HIGH-RES DOCUMENT PREVIEW */
             <div className="w-full flex-1 p-2 sm:p-5 md:p-8 flex flex-col items-center space-y-6 sm:space-y-8">
               {(activePage === "all" ? CV_PAGES : CV_PAGES.filter((p) => p.pageNum === activePage)).map((page) => (
                 <div
@@ -314,10 +310,10 @@ ACADEMIC REFERENCES
                   {/* Page header label */}
                   <div className="w-full flex items-center justify-between px-2 mb-1.5 text-[11px] font-mono text-slate-400">
                     <span className="text-cyan-400 font-semibold">{page.title}</span>
-                    <span className="text-slate-500">Page {page.pageNum} of 3</span>
+                    <span className="text-slate-500">Page {page.pageNum} of 4</span>
                   </div>
 
-                  {/* Rendered Document Page Image with sleek paper drop-shadow */}
+                  {/* Rendered Document Page Image */}
                   <div className="w-full rounded-lg sm:rounded-xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.85)] border border-slate-700/80 bg-white">
                     <img
                       src={page.src}
@@ -334,7 +330,7 @@ ACADEMIC REFERENCES
                 <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span>Official 3-Page Academic Curriculum Vitae</span>
+                    <span>Official Updated 4-Page Academic Curriculum Vitae</span>
                   </div>
                   <div className="flex items-center gap-3 font-mono">
                     <a
@@ -432,14 +428,14 @@ ACADEMIC REFERENCES
               {/* Publications */}
               <section className="space-y-2">
                 <h2 className="text-xs font-bold font-mono uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 flex items-center justify-between">
-                  <span>Peer-Reviewed Publications & Conferences</span>
-                  <span className="text-[11px] font-normal text-slate-600">IEEE Scopus-Indexed & Under Review</span>
+                  <span>Publications & Conferences ({PUBLICATIONS_DATA.length})</span>
+                  <span className="text-[11px] font-normal text-slate-600">Accepted, Submitted & Ongoing</span>
                 </h2>
                 <div className="space-y-3 text-xs sm:text-sm">
                   {PUBLICATIONS_DATA.map((pub, idx) => (
                     <div key={pub.id} className="space-y-0.5 p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
                       <div className="font-bold text-slate-900 text-xs sm:text-sm">
-                        {idx + 1}. "{pub.title}"
+                        {idx + 1}. "{pub.title}" {pub.isExtended ? "[Extended]" : ""}
                       </div>
                       <div className="text-slate-700 font-mono text-xs flex flex-wrap gap-x-2">
                         <span className="font-semibold text-cyan-800">{pub.venue}</span>
@@ -459,7 +455,7 @@ ACADEMIC REFERENCES
               {/* Honors & Achievements */}
               <section className="space-y-2">
                 <h2 className="text-xs font-bold font-mono uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">
-                  Honors, Competitions & Distinctions
+                  Honors & Achievements ({ACHIEVEMENTS.length})
                 </h2>
                 <ul className="space-y-1.5 text-xs sm:text-sm text-slate-800">
                   {ACHIEVEMENTS.map((item) => (
@@ -472,6 +468,23 @@ ACADEMIC REFERENCES
                     </li>
                   ))}
                 </ul>
+              </section>
+
+              {/* Certifications */}
+              <section className="space-y-2">
+                <h2 className="text-xs font-bold font-mono uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">
+                  Certificates & Courses ({CERTIFICATIONS.length})
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-800">
+                  {CERTIFICATIONS.map((cert) => (
+                    <div key={cert.title} className="p-2 border border-slate-200 rounded-lg bg-slate-50">
+                      <div className="font-bold text-slate-900">{cert.title}</div>
+                      <div className="text-slate-600 font-mono text-[11px]">
+                        {cert.issuer} · {cert.date}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </section>
 
               {/* Academic References */}
