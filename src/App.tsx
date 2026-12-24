@@ -65,10 +65,6 @@ export default function App() {
   // Initialize global scroll reveal animations for all sections and cards
   useGlobalScrollAnimation(researchMode);
 
-  if (isAdminPortal) {
-    return <AdminPortal />;
-  }
-
   // Sync state to URL and localStorage
   const setModeExplicitly = useCallback((enable: boolean) => {
     setResearchMode(enable);
@@ -103,6 +99,10 @@ export default function App() {
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
+
+  if (isAdminPortal) {
+    return <AdminPortal />;
+  }
 
   return (
     <div className="min-h-screen bg-[#07090e] text-slate-100 flex flex-col selection:bg-cyan-500/25 selection:text-cyan-200 w-full max-w-full overflow-x-hidden">

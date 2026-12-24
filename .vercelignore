@@ -1,5 +1,6 @@
 .git
 .github
+.aistudio
 node_modules
 .env
 .env.local
@@ -7,3 +8,9 @@ node_modules
 dist
 coverage
 *.log
+bun.lock
+public/assets/aistudio/image_*.png
+public/assets/aistudio/Md._Ahsanur_Rahaman_CV_39202be9.pdf
+public/assets/images/ahsanur_main.jpg
+public/assets/images/ahsanur_photo.jpg
+public/assets/images/avatar_ahsanur_1791200556005.jpg
