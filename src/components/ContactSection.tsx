@@ -217,11 +217,11 @@ export function ContactSection({ onOpenCvModal }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]/72">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+    <section id="contact" className="py-6 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#07090e]/72">
+      <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-6 sm:mb-8">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+        <div className="mb-4 sm:mb-5">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
             <div className="text-xs font-mono text-cyan-400 tracking-wide">
               13. Direct Communication & Academic Referees
             </div>
@@ -230,12 +230,12 @@ export function ContactSection({ onOpenCvModal }: ContactSectionProps) {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
             Let's Build Something Meaningful
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[65ch] text-justify">
+          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-relaxed text-justify">
             Interested in AI research collaborations, Brain-Computer Interfaces, intelligent rehabilitation systems, or graduate opportunities? Feel free to connect directly or send a message below.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Left Column: Direct Info & References */}
           <div className="lg:col-span-5 space-y-5 flex flex-col justify-between">
             {/* Contact details card */}

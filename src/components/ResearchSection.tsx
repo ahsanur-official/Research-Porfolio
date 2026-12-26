@@ -130,12 +130,12 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
   };
 
   return (
-    <section id="publications" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]/78">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+    <section id="publications" className="py-6 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#06080d]/78">
+      <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
         {/* Section Header */}
-        <div className="mb-6 sm:mb-8">
-          <div className="max-w-4xl">
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+        <div className="mb-4 sm:mb-5">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
               <div className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 tracking-wide">
                 <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 <span>
@@ -147,12 +147,12 @@ export function ResearchSection({ researchMode = false }: ResearchSectionProps) 
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
               Research & Publications
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[72ch]">
+            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify">
               Spanning EEG-based Brain-Computer Interfaces (CycleGAN & Diffusion reconstruction, leakage-aware motor imagery benchmarks), multi-modal CT/MRI medical imaging (EfficientNet–Transformer), and explainable machine learning for healthcare and climate early warning.
             </p>
 
             {/* Academic Peer-Review Summary Strip */}
-            <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
+            <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
               <div className="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/35 text-emerald-300 flex items-center gap-2.5">
                 <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
                 <div className="min-w-0">

@@ -439,7 +439,7 @@ export function ResearchMetricsChart({ onSelectPaper, activePaperId }: ResearchM
 
       {/* Tab 1: AUROC Comparison */}
       {activeTab === "auroc" && (
-        <div className="mt-4 space-y-4">
+        <div key="tab-auroc" className="mt-4 space-y-4 animate-fadeIn">
           {/* Quantitative Readout Strip + Cohort Scope Toggle */}
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-2.5 flex-1">
@@ -642,7 +642,7 @@ export function ResearchMetricsChart({ onSelectPaper, activePaperId }: ResearchM
 
       {/* Tab 2: Publication Impact & Portfolio Metrics */}
       {activeTab === "impact" && (
-        <div className="mt-4 space-y-4">
+        <div key="tab-impact" className="mt-4 space-y-4 animate-fadeIn">
           {/* Portfolio Output Summary Row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-2.5">
             <div>
@@ -791,7 +791,7 @@ export function ResearchMetricsChart({ onSelectPaper, activePaperId }: ResearchM
 
       {/* Tab 3: Evaluation Protocol Sensitivity (MI-EEG) */}
       {activeTab === "protocol" && (
-        <div className="mt-4 space-y-4">
+        <div key="tab-protocol" className="mt-4 space-y-4 animate-fadeIn">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-2.5">
             <div>
               <div className="text-[11px] text-slate-400">CSP+LDA LOSO Drop</div>

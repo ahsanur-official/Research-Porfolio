@@ -13,7 +13,7 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
   const { activeTheme } = useTheme();
 
   return (
-    <section className={`relative pb-10 sm:pb-14 md:pb-16 overflow-hidden ${researchMode ? "pt-8 sm:pt-10" : "pt-22 sm:pt-28"}`}>
+    <section className={`relative pb-6 sm:pb-8 md:pb-10 overflow-hidden ${researchMode ? "pt-6 sm:pt-7" : "pt-20 sm:pt-24"}`}>
       {/* Subtle ambient backdrop adapting to theme */}
       <div
         className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[950px] h-[450px] blur-3xl pointer-events-none rounded-full transition-colors duration-700"
@@ -24,9 +24,9 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
       <div className="absolute top-10 right-10 w-96 h-96 bg-purple-950/15 blur-3xl pointer-events-none rounded-full" />
       <div className="absolute bottom-10 left-10 w-80 h-80 bg-slate-900/35 blur-3xl pointer-events-none rounded-full" />
 
-      {/* Expanded wide container reaching comfortably towards sides */}
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      {/* Cohesive balanced container */}
+      <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Left Column: Academic & Technical Identity, Profile Card & Metrics */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-between space-y-5">
             <div className="space-y-4">
@@ -66,7 +66,7 @@ export function Hero({ onOpenCvModal, researchMode = false, onToggleResearchMode
               </div>
 
               {/* Core narrative statements */}
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[65ch]">
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed text-justify">
                 {PROFILE_DATA.heroStatement} Exploring EEG-based Brain-Computer Interfaces, neural signal reconstruction via generative architectures (CycleGAN & Diffusion), AI-assisted neurorehabilitation, and modern full-stack digital systems.
               </p>
 

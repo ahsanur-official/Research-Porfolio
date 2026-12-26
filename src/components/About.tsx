@@ -4,11 +4,11 @@ import { ReadingTimeBadge } from "./ReadingTimeBadge";
 
 export function About() {
   return (
-    <section id="about" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]/72">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-2.5">
+    <section id="about" className="py-6 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#07090e]/72">
+      <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-4 sm:mb-5 gap-2">
           <div>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
               <div className="text-xs font-mono text-cyan-400 tracking-wide">
                 01. Background & Academic Trajectory
               </div>
@@ -23,10 +23,10 @@ export function About() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Left Column: Narrative description */}
-          <div className="lg:col-span-7 flex flex-col justify-between space-y-5 text-slate-300 leading-relaxed text-sm sm:text-base">
-            <div className="space-y-4 max-w-[70ch]">
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">
+            <div className="space-y-3.5">
               <p className="text-base sm:text-lg text-slate-200 font-medium leading-relaxed text-justify">
                 I am a Computer Science & Engineering undergraduate at{" "}
                 <span className="text-white font-semibold">Pundra University of Science & Technology</span> in Bogura, Bangladesh, maintaining a{" "}

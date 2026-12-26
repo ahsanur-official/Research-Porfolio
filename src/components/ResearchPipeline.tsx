@@ -9,11 +9,11 @@ export function ResearchPipeline() {
   const currentStepData = THESIS_PROJECT.pipelineSteps.find(s => s.stepNumber === activeStep) || THESIS_PROJECT.pipelineSteps[4];
 
   return (
-    <section id="pipeline" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]/78">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+    <section id="pipeline" className="py-6 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#06080d]/78">
+      <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
         {/* Header */}
-        <div className="max-w-4xl lg:max-w-5xl mb-6 sm:mb-8">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+        <div className="mb-4 sm:mb-5">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
             <div className="text-xs font-mono text-cyan-400 tracking-wide">
               04. Featured Research Thesis & Architecture
             </div>
@@ -25,7 +25,7 @@ export function ResearchPipeline() {
           <div className="mt-1.5 text-xs sm:text-sm font-mono text-cyan-300 font-medium">
             {THESIS_PROJECT.academicContext} · {THESIS_PROJECT.supervision}
           </div>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[72ch]">
+          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify">
             {THESIS_PROJECT.overview}
           </p>
         </div>
@@ -90,7 +90,7 @@ export function ResearchPipeline() {
 
           {/* Detailed Inspector for Active Step */}
           <div className="rounded-xl border border-slate-800/90 bg-[#080c16] p-3.5 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-center">
-            <div className="lg:col-span-8 space-y-2">
+            <div key={activeStep} className="lg:col-span-8 space-y-2 animate-fadeIn">
               <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs">
                 <span className="px-2 py-0.5 rounded bg-cyan-950 border border-cyan-500/60 text-cyan-300 font-bold">
                   Stage 0{currentStepData.stepNumber}

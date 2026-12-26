@@ -129,7 +129,7 @@ export default function App() {
           aria-label="Academic Research Mode Banner"
           className="pt-14 sm:pt-16 bg-gradient-to-r from-cyan-950/95 via-slate-900/95 to-indigo-950/95 border-b border-cyan-700/50 shadow-lg text-xs"
         >
-          <div className="w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-10 py-2 sm:py-2.5 flex flex-col md:flex-row items-center justify-between gap-2.5">
+          <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 py-2 sm:py-2.5 flex flex-col md:flex-row items-center justify-between gap-2.5">
             {/* Left info badge */}
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-center md:text-left">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold text-[11px] border border-cyan-400/50 shadow-[0_0_10px_rgba(6,182,212,0.3)]">

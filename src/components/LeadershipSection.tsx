@@ -4,10 +4,10 @@ import { ReadingTimeBadge } from "./ReadingTimeBadge";
 
 export function LeadershipSection() {
   return (
-    <section id="leadership" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]/78">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-        <div className="max-w-3xl mb-6 sm:mb-8">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+    <section id="leadership" className="py-6 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#06080d]/78">
+      <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+        <div className="mb-4 sm:mb-5">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
             <div className="text-xs font-mono text-cyan-400 tracking-wide">
               08. Governance & Community Stewardship
             </div>
@@ -16,12 +16,12 @@ export function LeadershipSection() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
             Leadership & Community
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[68ch]">
+          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-relaxed text-justify">
             Fostering competitive programming culture, organizing regional student hackathons, and bridging academia with Bangladesh's IT industry.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {LEADERSHIP_ROLES.map((role, rIdx) => {
             const cardTheme =
               rIdx === 0

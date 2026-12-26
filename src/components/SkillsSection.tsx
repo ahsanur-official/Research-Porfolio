@@ -47,11 +47,11 @@ export function SkillsSection() {
   };
 
   return (
-    <section id="skills" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#06080d]/78">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+    <section id="skills" className="py-6 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#06080d]/78">
+      <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-6 sm:mb-8">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+        <div className="mb-4 sm:mb-5">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
             <div className="text-xs font-mono text-cyan-400 tracking-wide">
               06. Technical & Core Competencies
             </div>
@@ -60,13 +60,13 @@ export function SkillsSection() {
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
             Technical Arsenal
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed text-justify max-w-[68ch]">
+          <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-relaxed text-justify">
             Categorized technical capabilities grounded in academic research, algorithm engineering, and full-stack software development. Evaluated by practical project execution without arbitrary percentages.
           </p>
         </div>
 
         {/* Skill Groups Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {SKILL_GROUPS.map((group) => {
             const theme = getCategoryTheme(group.category);
             return (

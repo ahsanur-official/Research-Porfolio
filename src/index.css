@@ -159,20 +159,38 @@
   background: #06b6d4;
 }
 
-/* Base fade-in animation */
+/* Base fade-in + subtle lift transition for tabs, accordions, and modals */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translate3d(0, 10px, 0) scale(0.99);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth anchor jump offset beneath fixed navbar */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* Smooth hover lift & border/shadow transitions across all interactive cards */
+.interactive-card {
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease;
+}
+
+.interactive-card:hover {
+  transform: translate3d(0, -3px, 0);
 }
 
 /* ========================================================
@@ -181,46 +199,54 @@
 @keyframes sectionSlideUp {
   0% {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translate3d(0, 22px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-section-slide-up {
-  animation: sectionSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: sectionSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: opacity, transform;
 }
 
 /* ========================================================
-   Smooth Scroll Entrance (Zero blank gaps during scrolling)
+   Silky Viewport Scroll Reveal with Per-Grid Stagger
    ======================================================== */
 .reveal-on-scroll {
-  opacity: 0.15;
-  transform: translateY(12px);
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.988);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .reveal-on-scroll.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Restore hover lift cleanly after scroll reveal completes */
+.interactive-card.reveal-on-scroll.is-revealed:hover {
+  transform: translate3d(0, -3px, 0);
 }
 
 /* Stagger delay classes for grid items */
-.reveal-delay-1 { transition-delay: 40ms; }
-.reveal-delay-2 { transition-delay: 80ms; }
-.reveal-delay-3 { transition-delay: 120ms; }
-.reveal-delay-4 { transition-delay: 160ms; }
-.reveal-delay-5 { transition-delay: 200ms; }
-.reveal-delay-6 { transition-delay: 240ms; }
+.reveal-delay-1 { transition-delay: 0ms; }
+.reveal-delay-2 { transition-delay: 65ms; }
+.reveal-delay-3 { transition-delay: 130ms; }
+.reveal-delay-4 { transition-delay: 195ms; }
+.reveal-delay-5 { transition-delay: 260ms; }
+.reveal-delay-6 { transition-delay: 325ms; }
 
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   .reveal-on-scroll,
-  .animate-section-slide-up {
+  .animate-section-slide-up,
+  .interactive-card {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

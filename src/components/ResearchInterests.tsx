@@ -45,11 +45,11 @@ export function ResearchInterests() {
   };
 
   return (
-    <section id="research" className="py-10 sm:py-12 md:py-16 border-t border-slate-800/80 bg-[#07090e]/72">
-      <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-4">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-2">
+    <section id="research" className="py-6 sm:py-8 md:py-10 border-t border-slate-800/80 bg-[#07090e]/72">
+      <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-4 sm:mb-5 gap-3">
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-1.5">
               <div className="text-xs font-mono text-cyan-400 tracking-wide">
                 03. Scientific Inquiry & Neuroengineering
               </div>
@@ -58,7 +58,7 @@ export function ResearchInterests() {
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
               Research Interests
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[65ch] text-justify">
+            <p className="mt-1.5 text-sm sm:text-base text-slate-300 leading-relaxed text-justify">
               Focus areas spanning non-invasive neural decoders, oscillatory brain dynamics, generative reconstruction, and assistive biomedical applications.
             </p>
           </div>

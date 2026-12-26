@@ -127,7 +127,7 @@ export function Navbar({ researchMode, onToggleResearchMode, onOpenCvModal }: Na
             : "bg-[#07090e]/85 backdrop-blur-sm border-b border-slate-900/70 py-2.5 sm:py-3.5"
         }`}
       >
-        <div className="w-full max-w-[1720px] mx-auto px-3.5 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+        <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10">
           <div className="flex items-center justify-between">
             {/* Left: Brand Identity */}
             <a
